@@ -93,6 +93,7 @@ export function PeekabooActivity({ onExit }: Props) {
             >
               <span className={styles.friend}>{friend.render(open ? "party" : "happy")}</span>
               <span className={styles.panel} aria-hidden>
+                <span className={styles.window} />
                 <span className={styles.knob} />
               </span>
             </button>

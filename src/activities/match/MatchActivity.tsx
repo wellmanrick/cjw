@@ -100,6 +100,13 @@ export function MatchActivity({ onExit }: Props) {
         holdBack
       />
       <p className={styles.hint}>{done ? "All done." : "Find two the same."}</p>
+      <div className={styles.foundRow} aria-hidden={matched.length === 0}>
+        {matched.map((id) => (
+          <span key={id} className={styles.foundChip}>
+            {getBuiltinCharacter(id).render("party")}
+          </span>
+        ))}
+      </div>
       <div className={styles.grid}>
         {deck.map((card, index) => {
           const open = flipped.includes(card.key) || matched.includes(card.id);

@@ -27,7 +27,7 @@ function spawn(id: number, y?: number): Bubble {
     id,
     x: 8 + Math.random() * 84,
     y: y ?? 108 + Math.random() * 16,
-    r: 42 + Math.random() * 36,
+    r: 58 + Math.random() * 34,
     vy: 0.12 + Math.random() * 0.22,
     wobble: Math.random() * Math.PI * 2,
     color: COLORS[Math.floor(Math.random() * COLORS.length)],
@@ -35,13 +35,15 @@ function spawn(id: number, y?: number): Bubble {
 }
 
 const STARTER: Bubble[] = [
-  { id: 1, x: 22, y: 62, r: 64, vy: 0.12, wobble: 0.2, color: COLORS[0] },
-  { id: 2, x: 50, y: 38, r: 52, vy: 0.14, wobble: 1.1, color: COLORS[1] },
-  { id: 3, x: 76, y: 68, r: 58, vy: 0.11, wobble: 2.0, color: COLORS[2] },
-  { id: 4, x: 34, y: 84, r: 46, vy: 0.15, wobble: 0.7, color: COLORS[3] },
-  { id: 5, x: 64, y: 24, r: 50, vy: 0.13, wobble: 1.6, color: COLORS[4] },
-  { id: 6, x: 18, y: 34, r: 44, vy: 0.12, wobble: 2.4, color: COLORS[5] },
-  { id: 7, x: 82, y: 42, r: 48, vy: 0.14, wobble: 0.9, color: COLORS[0] },
+  { id: 1, x: 24, y: 68, r: 86, vy: 0.1, wobble: 0.2, color: COLORS[0] },
+  { id: 2, x: 52, y: 40, r: 72, vy: 0.12, wobble: 1.1, color: COLORS[1] },
+  { id: 3, x: 76, y: 70, r: 78, vy: 0.09, wobble: 2.0, color: COLORS[2] },
+  { id: 4, x: 32, y: 86, r: 64, vy: 0.13, wobble: 0.7, color: COLORS[3] },
+  { id: 5, x: 68, y: 22, r: 70, vy: 0.11, wobble: 1.6, color: COLORS[4] },
+  { id: 6, x: 16, y: 36, r: 60, vy: 0.1, wobble: 2.4, color: COLORS[5] },
+  { id: 7, x: 84, y: 44, r: 66, vy: 0.12, wobble: 0.9, color: COLORS[0] },
+  { id: 8, x: 46, y: 78, r: 58, vy: 0.11, wobble: 1.8, color: COLORS[2] },
+  { id: 9, x: 60, y: 58, r: 62, vy: 0.1, wobble: 0.4, color: COLORS[4] },
 ];
 
 export function BubblesActivity({ onExit }: Props) {
@@ -81,7 +83,7 @@ export function BubblesActivity({ onExit }: Props) {
             x: Math.min(92, Math.max(8, b.x + Math.sin(b.wobble) * 0.12)),
           }))
           .filter((b) => b.y > -15 && !popping.current.has(b.id));
-        if (next.length < 7 && Math.random() < 0.04) {
+        if (next.length < 8 && Math.random() < 0.05) {
           next.push(spawn(nextId.current++));
         }
         return next;

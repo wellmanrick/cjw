@@ -28,7 +28,7 @@
 
 .sky {
   position: absolute;
-  inset: 0 0 22% 0;
+  inset: 0 0 38% 0;
   background: linear-gradient(#c5e8f6, #e7f6fb);
 }
 
@@ -57,14 +57,14 @@
 
 .hills {
   position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: 0;
-  height: 70%;
+  left: 0;
+  right: 0;
+  bottom: 16%;
+  height: 58%;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr 1fr;
-  gap: 0;
+  grid-template-columns: 1.1fr 1fr 1.05fr;
   align-items: end;
+  z-index: 2;
 }
 
 .hill {
@@ -77,28 +77,44 @@
 
 .hillArt {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  left: -8%;
+  right: -8%;
+  bottom: 0;
+  width: 116%;
   height: 100%;
   overflow: visible;
+  z-index: 2;
 }
 
 .tall { height: 100%; }
-.mid { height: 82%; }
-.short { height: 68%; }
+.mid { height: 84%; }
+.short { height: 72%; }
 
-.peek {
+.friend {
   position: absolute;
   left: 8%;
-  right: 8%;
-  top: 16%;
-  width: auto;
-  display: block;
+  width: 84%;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.peekFound {
-  transform: translateY(0);
+.friendPeek {
+  top: -46%;
+  height: 78%;
+  z-index: 3;
+  animation: peekUp 0.45s ease-out;
+}
+
+.friendFound {
+  top: -62%;
+  height: 84%;
+  z-index: 3;
   animation: pop 0.45s ease-out;
+}
+
+@keyframes peekUp {
+  from { transform: translateY(28%); }
+  to { transform: translateY(0); }
 }
 
 .hintHill {
@@ -213,7 +229,8 @@
   .hintTarget,
   .wiggle,
   .found,
-  .peekFound {
+  .friendPeek,
+  .friendFound {
     animation: none;
   }
 }

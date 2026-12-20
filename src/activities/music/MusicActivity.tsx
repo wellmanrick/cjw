@@ -15,7 +15,6 @@ const BARS = [
   { name: "Mi", freq: 329.63, color: "#ffd166" },
   { name: "Sol", freq: 392.0, color: "#4cc26b" },
   { name: "La", freq: 440.0, color: "#5ab0d4" },
-  { name: "Do", freq: 523.25, color: "#f582ae" },
 ];
 
 export function MusicActivity({ onExit }: Props) {
@@ -31,7 +30,7 @@ export function MusicActivity({ onExit }: Props) {
     unlockAudio();
     playBell(freq, 0.2, 1.4);
     setLit(index);
-    window.setTimeout(() => setLit((cur) => (cur === index ? null : cur)), 180);
+    window.setTimeout(() => setLit((cur) => (cur === index ? null : cur)), 220);
   };
 
   return (
@@ -43,14 +42,18 @@ export function MusicActivity({ onExit }: Props) {
         onBack={onExit}
         holdBack
       />
-      <p className={styles.hint}>Tap a color to play</p>
+      <p className={styles.hint}>Tap a bar</p>
       <div className={styles.rack}>
+        <div className={styles.rail} aria-hidden />
         {BARS.map((bar, i) => (
           <button
             key={`${bar.freq}-${i}`}
             type="button"
             className={`${styles.bar} ${lit === i ? styles.lit : ""}`}
-            style={{ background: bar.color }}
+            style={{
+              background: bar.color,
+              height: `${62 + i * 6}%`,
+            }}
             onPointerDown={() => play(i, bar.freq)}
             aria-label={bar.name}
           />

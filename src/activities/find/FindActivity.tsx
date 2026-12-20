@@ -101,7 +101,7 @@ function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
                     />
                   </svg>
                   {showFriend && (
-                    <span className={`${styles.peek} ${found ? styles.peekFound : ""}`}>
+                    <span className={`${styles.friend} ${found ? styles.friendFound : styles.friendPeek}`}>
                       {getBuiltinCharacter(round.target).render(found ? "party" : "happy")}
                     </span>
                   )}

@@ -13,6 +13,23 @@
   color: var(--color-text);
 }
 
+.foundRow {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  width: 100%;
+}
+
+.foundChip {
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  border-radius: 16px;
+  border: 3px solid #5b4238;
+  background: #e7f8ea;
+}
+
 .grid {
   flex: 1;
   min-height: 0;
