@@ -1,13 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { DEFAULTS, loadSettings, saveSettings, type Settings } from "./settings";
 
-/** SSR-safe settings: defaults on the server, persisted values after mount. */
+/** Reads persisted settings on the client; defaults if storage is unavailable. */
 export function useSettings() {
-  const [settings, setSettings] = useState<Settings>(DEFAULTS);
-
-  useEffect(() => {
-    setSettings(loadSettings());
-  }, []);
+  const [settings, setSettings] = useState<Settings>(() =>
+    typeof window === "undefined" ? DEFAULTS : loadSettings(),
+  );
 
   const update = (patch: Partial<Settings>) => {
     setSettings(saveSettings(patch));

@@ -117,7 +117,8 @@ export function PhoneActivity({ onExit }: Props) {
                   onClick={() => call(randomFriend())}
                   aria-label="Surprise friend"
                 >
-                  ?
+                  <span className={styles.surpriseMark}>?</span>
+                  <span className={styles.contactName}>Surprise</span>
                 </button>
                 {FRIENDS.map((c) => (
                   <button
@@ -127,7 +128,8 @@ export function PhoneActivity({ onExit }: Props) {
                     onClick={() => call(c.id)}
                     aria-label={`Call ${c.name}`}
                   >
-                    {c.render("happy")}
+                    <span className={styles.contactArt}>{c.render("happy")}</span>
+                    <span className={styles.contactName}>{c.name}</span>
                   </button>
                 ))}
               </div>

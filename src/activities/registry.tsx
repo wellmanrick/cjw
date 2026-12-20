@@ -18,10 +18,13 @@ import { TimerActivity } from "./timer/TimerActivity";
 import { TrucksActivity } from "./trucks/TrucksActivity";
 import { asset } from "@/lib/asset";
 
+export type ActivityGroup = "play" | "stories" | "sounds" | "everyday";
+
 export interface ActivityDef {
   id: string;
   title: string;
   color: string;
+  group: ActivityGroup;
   /** Artwork shown on the home screen tile. */
   icon: ReactNode;
   Component: ComponentType<{ onExit: () => void }>;
@@ -131,9 +134,16 @@ function MusicIcon() {
 function MatchIcon() {
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%">
-      <rect x="10" y="22" width="36" height="52" rx="8" fill="#8bd3dd" stroke={INK} strokeWidth="2.6" />
-      <rect x="54" y="22" width="36" height="52" rx="8" fill="#fffdf8" stroke={INK} strokeWidth="2.6" />
-      <circle cx="72" cy="48" r="10" fill="#6fbf73" stroke={INK} strokeWidth="2" />
+      <rect x="8" y="18" width="40" height="58" rx="10" fill="#fffdf8" stroke={INK} strokeWidth="2.6" />
+      <rect x="52" y="24" width="40" height="58" rx="10" fill="#8bd3dd" stroke={INK} strokeWidth="2.6" />
+      <g stroke={INK} strokeWidth="1.8" strokeLinejoin="round">
+        <rect x="16" y="40" width="24" height="14" rx="3" fill="#6fbf73" />
+        <circle cx="20" cy="56" r="3.4" fill="#5b4238" />
+        <circle cx="34" cy="56" r="3.4" fill="#5b4238" />
+        <rect x="60" y="46" width="24" height="14" rx="3" fill="#6fbf73" />
+        <circle cx="64" cy="62" r="3.4" fill="#5b4238" />
+        <circle cx="78" cy="62" r="3.4" fill="#5b4238" />
+      </g>
     </svg>
   );
 }
@@ -141,10 +151,13 @@ function MatchIcon() {
 function FindIcon() {
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%">
-      <ellipse cx="50" cy="78" rx="36" ry="16" fill="#79c270" stroke={INK} strokeWidth="2.6" />
-      <circle cx="50" cy="40" r="16" fill="#fdf6f0" stroke={INK} strokeWidth="2.4" />
-      <circle cx="45" cy="38" r="2.4" fill={INK} />
-      <circle cx="55" cy="38" r="2.4" fill={INK} />
+      <path d="M 4 78 Q 28 42 52 78 Z" fill="#79c270" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M 40 82 Q 68 38 96 82 Z" fill="#8bd3dd" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <g transform="translate(46 28) scale(0.42)">
+        <rect x="8" y="28" width="70" height="36" rx="8" fill="#6fbf73" stroke={INK} strokeWidth="6" />
+        <circle cx="28" cy="72" r="10" fill="#5b4238" />
+        <circle cx="62" cy="72" r="10" fill="#5b4238" />
+      </g>
     </svg>
   );
 }
@@ -190,19 +203,27 @@ export const activities: ActivityDef[] = [
     id: "trucks",
     title: "Trucks",
     color: "#e6f4e4",
+    group: "play",
     icon: getBuiltinCharacter("builtin:trash").render("happy"),
     Component: TrucksActivity,
   },
-  { id: "book", title: "Vermont", color: "#fde4ef", icon: <BookIcon />, Component: BookActivity },
-  { id: "boston", title: "Boston", color: "#dce8f8", icon: <BostonIcon />, Component: BostonBook },
-  { id: "naples", title: "Naples", color: "#d8f4ea", icon: <NaplesIcon />, Component: NaplesBook },
-  { id: "match", title: "Match", color: "#d7f3f8", icon: <MatchIcon />, Component: MatchActivity },
-  { id: "find", title: "Find", color: "#e4f5d8", icon: <FindIcon />, Component: FindActivity },
-  { id: "timer", title: "Timer", color: "#fde0d8", icon: <ClockIcon />, Component: TimerActivity },
-  { id: "peekaboo", title: "Peekaboo", color: "#fde4ef", icon: <PeekIcon />, Component: PeekabooActivity },
-  { id: "phone", title: "Phone", color: "#dce8f8", icon: <PhoneIcon />, Component: PhoneActivity },
-  { id: "colors", title: "Colors", color: "#fff3c4", icon: <ColorsIcon />, Component: ColorsActivity },
-  { id: "bubbles", title: "Bubbles", color: "#d7f3f8", icon: <BubblesIcon />, Component: BubblesActivity },
-  { id: "music", title: "Music", color: "#e4f5d8", icon: <MusicIcon />, Component: MusicActivity },
-  { id: "potty", title: "Potty", color: "#eef4f8", icon: <Toilet flushing={false} />, Component: PottyActivity },
+  { id: "match", title: "Match", color: "#d7f3f8", group: "play", icon: <MatchIcon />, Component: MatchActivity },
+  { id: "find", title: "Find", color: "#e4f5d8", group: "play", icon: <FindIcon />, Component: FindActivity },
+  { id: "peekaboo", title: "Peekaboo", color: "#fde4ef", group: "play", icon: <PeekIcon />, Component: PeekabooActivity },
+  { id: "phone", title: "Phone", color: "#dce8f8", group: "play", icon: <PhoneIcon />, Component: PhoneActivity },
+  { id: "book", title: "Vermont", color: "#fde4ef", group: "stories", icon: <BookIcon />, Component: BookActivity },
+  { id: "boston", title: "Boston", color: "#dce8f8", group: "stories", icon: <BostonIcon />, Component: BostonBook },
+  { id: "naples", title: "Naples", color: "#d8f4ea", group: "stories", icon: <NaplesIcon />, Component: NaplesBook },
+  { id: "colors", title: "Colors", color: "#fff3c4", group: "sounds", icon: <ColorsIcon />, Component: ColorsActivity },
+  { id: "bubbles", title: "Bubbles", color: "#d7f3f8", group: "sounds", icon: <BubblesIcon />, Component: BubblesActivity },
+  { id: "music", title: "Music", color: "#e4f5d8", group: "sounds", icon: <MusicIcon />, Component: MusicActivity },
+  { id: "timer", title: "Timer", color: "#fde0d8", group: "everyday", icon: <ClockIcon />, Component: TimerActivity },
+  { id: "potty", title: "Potty", color: "#eef4f8", group: "everyday", icon: <Toilet flushing={false} />, Component: PottyActivity },
+];
+
+export const ACTIVITY_GROUPS: Array<{ id: ActivityGroup; title: string }> = [
+  { id: "play", title: "Play" },
+  { id: "stories", title: "Stories" },
+  { id: "sounds", title: "Sounds" },
+  { id: "everyday", title: "Everyday" },
 ];

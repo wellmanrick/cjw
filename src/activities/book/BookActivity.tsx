@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- page list is shared data. */
 import { PictureBook } from "./PictureBook";
 
 interface Props {

@@ -8,39 +8,101 @@
 
 .hint {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--color-text-soft);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--color-text);
   text-align: center;
   min-height: 1.4em;
 }
 
-.hills {
+.yard {
+  position: relative;
   flex: 1;
-  min-height: 0;
+  min-height: 320px;
   width: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 4px solid #5b4238;
+  background: #b7d48a;
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 22% 0;
+  background: linear-gradient(#c5e8f6, #e7f6fb);
+}
+
+.sun {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffd166;
+  border: 3px solid #5b4238;
+  z-index: 1;
+}
+
+.yard::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: #9ccc6e;
+  border-top: 3px solid #5b4238;
+}
+
+.hills {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 70%;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1.05fr 0.95fr 1fr;
+  gap: 0;
   align-items: end;
 }
 
 .hill {
-  min-height: 46%;
-  border-radius: 50% 50% 18px 18px;
-  border: 4px solid #5b4238;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 8%;
-  box-shadow: 0 5px 0 rgba(91, 66, 56, 0.12);
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  overflow: visible;
 }
 
-.mound {
-  width: 40%;
-  height: 18%;
-  background: rgba(91, 66, 56, 0.12);
-  border-radius: 50%;
+.hillArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tall { height: 100%; }
+.mid { height: 82%; }
+.short { height: 68%; }
+
+.peek {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 16%;
+  width: auto;
+  display: block;
+}
+
+.peekFound {
+  transform: translateY(0);
+  animation: pop 0.45s ease-out;
+}
+
+.hintHill {
+  animation: nudge 1.1s ease-in-out infinite;
 }
 
 .wiggle {
@@ -52,14 +114,19 @@
   75% { transform: rotate(4deg); }
 }
 
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 .scene {
   position: relative;
   flex: 1;
-  min-height: 280px;
+  min-height: 320px;
   width: 100%;
   border-radius: 28px;
   border: 4px solid #5b4238;
-  background: linear-gradient(#d8eef8 58%, #b7d48a 58%);
+  background: linear-gradient(#d8eef8 62%, #b7d48a 62%);
   overflow: hidden;
 }
 
@@ -68,40 +135,62 @@
   border: 3px solid #5b4238;
 }
 
-.sun {
-  top: 8%;
-  right: 10%;
-  width: 48px;
-  height: 48px;
+.sunProp {
+  top: 7%;
+  right: 8%;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: #ffd166;
 }
 
 .tree {
-  left: 8%;
-  bottom: 18%;
-  width: 44px;
-  height: 70px;
-  border-radius: 22px 22px 8px 8px;
+  left: 7%;
+  top: 30%;
+  width: 54px;
+  height: 78px;
+  border-radius: 28px 28px 8px 8px;
   background: #79c270;
 }
 
-.decoy {
+.tree::after {
+  content: "";
   position: absolute;
-  width: 22%;
-  background: transparent;
+  left: 50%;
+  bottom: -18px;
+  width: 12px;
+  height: 20px;
+  margin-left: -6px;
+  background: #a56b3c;
+  border: 3px solid #5b4238;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
 }
 
-.d0 { left: 10%; bottom: 8%; }
-.d1 { right: 8%; bottom: 28%; width: 18%; }
-.d2 { left: 38%; bottom: 6%; width: 16%; }
-
+.decoy,
 .target {
   position: absolute;
-  width: 34%;
-  right: 18%;
-  bottom: 6%;
   background: transparent;
+  padding: 0;
+  height: 26%;
+}
+
+.decoy svg,
+.target svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.d0 { left: 4%; bottom: 4%; width: 28%; }
+.d1 { left: 38%; top: 18%; width: 28%; height: 22%; }
+.d2 { left: 30%; bottom: 3%; width: 26%; }
+
+.target {
+  width: 42%;
+  right: 3%;
+  bottom: 5%;
+  height: 28%;
   z-index: 2;
 }
 
@@ -109,8 +198,22 @@
   animation: pop 0.5s ease-out;
 }
 
+.hintTarget {
+  animation: nudge 1.1s ease-in-out infinite;
+}
+
 @keyframes pop {
   0% { transform: scale(1); }
   50% { transform: scale(1.12); }
   100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hintHill,
+  .hintTarget,
+  .wiggle,
+  .found,
+  .peekFound {
+    animation: none;
+  }
 }

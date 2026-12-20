@@ -1,4 +1,5 @@
 import { Confetti } from "@/components/Confetti";
+import { HoldButton } from "@/components/HoldButton";
 import { HidingScene } from "./HidingScene";
 import styles from "./timer.module.css";
 
@@ -45,9 +46,9 @@ export function Celebration({ characterId, onAgain, onDone }: Props) {
         <button type="button" className={styles.againButton} onClick={onAgain}>
           Again
         </button>
-        <button type="button" className={styles.doneButton} onClick={onDone}>
-          Done
-        </button>
+        <HoldButton onHoldComplete={onDone} className={styles.doneButton}>
+          Hold to leave
+        </HoldButton>
       </div>
     </div>
   );

@@ -44,7 +44,7 @@ export function ColorsActivity({ onExit }: Props) {
         onBack={onExit}
         holdBack
       />
-      <p className={styles.hint}>Tap a color</p>
+      <p className={styles.hint}>{active ?? "Tap a color"}</p>
       <div className={styles.grid}>
         {PUDDLES.map((p) => (
           <button

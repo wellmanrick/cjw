@@ -175,7 +175,8 @@ export function TrucksActivity({ onExit }: Props) {
             aria-label={v.name}
             aria-pressed={selected === v.id}
           >
-            {v.render("happy")}
+            <span className={styles.pickArt}>{v.render("happy")}</span>
+            <span className={styles.pickName}>{v.name}</span>
           </button>
         ))}
       </div>
