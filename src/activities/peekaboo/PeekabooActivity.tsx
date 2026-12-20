@@ -61,6 +61,7 @@ export function PeekabooActivity({ onExit }: Props) {
     const friend = friendByDoor[id];
     playPeek();
     speak("Peek a boo");
+    window.setTimeout(() => speak(friend.name), 700);
     setOpenId(id);
     window.setTimeout(() => {
       setFriendByDoor((prev) => ({ ...prev, [id]: randomFriend(friend.id) }));
@@ -76,7 +77,7 @@ export function PeekabooActivity({ onExit }: Props) {
         onBack={onExit}
         holdBack
       />
-      <p className={styles.hint}>Tap a door</p>
+      <p className={styles.hint}>{openId ? friendByDoor[openId].name : "Tap a door"}</p>
       <div className={styles.grid}>
         {DOORS.map((door) => {
           const open = openId === door.id;

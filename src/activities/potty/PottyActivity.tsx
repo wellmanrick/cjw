@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActivityHeader } from "@/components/ActivityHeader";
 import { Confetti } from "@/components/Confetti";
+import { HoldButton } from "@/components/HoldButton";
 import { useSettings } from "@/lib/useSettings";
 import { SONGS } from "@/lib/songs";
 import {
@@ -61,9 +62,9 @@ export function PottyActivity({ onExit }: Props) {
           <button type="button" className={styles.againButton} onClick={() => setPhase("sitting")}>
             Again
           </button>
-          <button type="button" className={styles.doneButton} onClick={onExit}>
-            Done
-          </button>
+          <HoldButton onHoldComplete={onExit} className={styles.doneButton}>
+            Hold to leave
+          </HoldButton>
         </div>
       </div>
     );

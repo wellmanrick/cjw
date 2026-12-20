@@ -11,12 +11,12 @@ interface Props {
 }
 
 type Round =
-  | { kind: "hide"; target: string; prompt: string; spots: number }
+  | { kind: "hide"; target: string; prompt: string }
   | { kind: "scene"; target: string; prompt: string; decoys: string[] };
 
 const ROUNDS: Round[] = [
-  { kind: "hide", target: "builtin:trash", prompt: "Where is the trash truck?", spots: 3 },
-  { kind: "hide", target: "builtin:digger", prompt: "Where is the digger?", spots: 3 },
+  { kind: "hide", target: "builtin:trash", prompt: "Where is the trash truck?" },
+  { kind: "hide", target: "builtin:digger", prompt: "Where is the digger?" },
   {
     kind: "scene",
     target: "builtin:plane",
@@ -31,42 +31,130 @@ const ROUNDS: Round[] = [
   },
 ];
 
-const SPOT_COLORS = ["#79c270", "#8bd3dd", "#ffd166"];
+const HILLS = [
+  { color: "#79c270", tall: "tall" },
+  { color: "#8bd3dd", tall: "mid" },
+  { color: "#ffd166", tall: "short" },
+] as const;
+
+function randomSpot() {
+  return Math.floor(Math.random() * 3);
+}
+
+function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
+  const [hideAt] = useState(randomSpot);
+  const [found, setFound] = useState(false);
+  const [hint, setHint] = useState(false);
+  const [wiggle, setWiggle] = useState<number | null>(null);
+
+  useEffect(() => {
+    unlockAudio();
+    const t = window.setTimeout(() => speak(round.prompt), 250);
+    return () => window.clearTimeout(t);
+  }, [round.prompt]);
+
+  const win = () => {
+    if (found) return;
+    setFound(true);
+    setHint(false);
+    playPeek();
+    speak("You found it");
+    window.setTimeout(onFound, 2400);
+  };
+
+  const miss = (n: number) => {
+    if (found) return;
+    setWiggle(n);
+    setHint(true);
+    window.setTimeout(() => setWiggle(null), 420);
+  };
+
+  return (
+    <>
+      <p className={styles.hint}>{found ? "You found it." : round.prompt}</p>
+
+      {round.kind === "hide" && (
+        <div className={styles.yard}>
+          <div className={styles.sky} aria-hidden />
+          <div className={styles.sun} aria-hidden />
+          <div className={styles.hills}>
+            {HILLS.map((hill, i) => {
+              const hiddenHere = i === hideAt;
+              const showFriend = hiddenHere && (found || hint);
+              return (
+                <button
+                  key={hill.color}
+                  type="button"
+                  className={`${styles.hill} ${styles[hill.tall]} ${wiggle === i ? styles.wiggle : ""} ${
+                    hint && hiddenHere && !found ? styles.hintHill : ""
+                  }`}
+                  onClick={() => (hiddenHere ? win() : miss(i))}
+                  aria-label={hiddenHere && found ? "Found" : "Look here"}
+                >
+                  <svg className={styles.hillArt} viewBox="0 0 120 180" preserveAspectRatio="none" aria-hidden>
+                    <path
+                      d="M 6 176 C 8 78 28 22 60 16 C 92 22 112 78 114 176 Z"
+                      fill={hill.color}
+                      stroke="#5b4238"
+                      strokeWidth="5"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  {showFriend && (
+                    <span className={`${styles.peek} ${found ? styles.peekFound : ""}`}>
+                      {getBuiltinCharacter(round.target).render(found ? "party" : "happy")}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {round.kind === "scene" && (
+        <div className={styles.scene}>
+          <span className={`${styles.prop} ${styles.sunProp}`} aria-hidden />
+          <button
+            type="button"
+            className={`${styles.prop} ${styles.tree} ${wiggle === 9 ? styles.wiggle : ""}`}
+            onClick={() => miss(9)}
+            aria-label="Tree"
+          />
+          {round.decoys.map((id, i) => (
+            <button
+              key={id}
+              type="button"
+              className={`${styles.decoy} ${styles[`d${i}` as "d0" | "d1" | "d2"]} ${wiggle === i ? styles.wiggle : ""}`}
+              onClick={() => miss(i)}
+              aria-label={getBuiltinCharacter(id).name}
+            >
+              {getBuiltinCharacter(id).render("happy")}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`${styles.target} ${found ? styles.found : ""} ${hint && !found ? styles.hintTarget : ""}`}
+            onClick={win}
+            aria-label={getBuiltinCharacter(round.target).name}
+          >
+            {getBuiltinCharacter(round.target).render(found ? "party" : "happy")}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
 
 export function FindActivity({ onExit }: Props) {
   const { settings, update } = useSettings();
   const [index, setIndex] = useState(0);
-  const [hideAt, setHideAt] = useState(1);
-  const [found, setFound] = useState(false);
-  const [wiggle, setWiggle] = useState<number | null>(null);
   useWakeLock(true);
   const round = ROUNDS[index % ROUNDS.length];
 
   useEffect(() => {
     setSoundMuted(settings.muted);
   }, [settings.muted]);
-
-  useEffect(() => {
-    setFound(false);
-    setHideAt(Math.floor(Math.random() * 3));
-    unlockAudio();
-    const t = window.setTimeout(() => speak(round.prompt), 250);
-    return () => window.clearTimeout(t);
-  }, [index, round.prompt]);
-
-  const win = () => {
-    if (found) return;
-    setFound(true);
-    playPeek();
-    speak("You found it");
-    window.setTimeout(() => setIndex((i) => i + 1), 2200);
-  };
-
-  const miss = (n: number) => {
-    if (found) return;
-    setWiggle(n);
-    window.setTimeout(() => setWiggle(null), 400);
-  };
 
   return (
     <div className={`screen ${styles.screen}`}>
@@ -77,54 +165,7 @@ export function FindActivity({ onExit }: Props) {
         onBack={onExit}
         holdBack
       />
-      <p className={styles.hint}>{found ? "You found it." : round.prompt}</p>
-
-      {round.kind === "hide" && (
-        <div className={styles.hills}>
-          {SPOT_COLORS.map((color, i) => (
-            <button
-              key={i}
-              type="button"
-              className={`${styles.hill} ${wiggle === i ? styles.wiggle : ""}`}
-              style={{ background: color }}
-              onClick={() => (i === hideAt ? win() : miss(i))}
-              aria-label={i === hideAt && found ? "Found" : "Look here"}
-            >
-              {found && i === hideAt ? (
-                getBuiltinCharacter(round.target).render("happy")
-              ) : (
-                <span className={styles.mound} />
-              )}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {round.kind === "scene" && (
-        <div className={styles.scene}>
-          <button type="button" className={`${styles.prop} ${styles.sun}`} aria-hidden tabIndex={-1} />
-          <button type="button" className={`${styles.prop} ${styles.tree}`} onClick={() => miss(9)} aria-label="Tree" />
-          {round.decoys.map((id, i) => (
-            <button
-              key={id}
-              type="button"
-              className={`${styles.decoy} ${styles[`d${i}` as "d0" | "d1" | "d2"]}`}
-              onClick={() => miss(i)}
-              aria-label={getBuiltinCharacter(id).name}
-            >
-              {getBuiltinCharacter(id).render("happy")}
-            </button>
-          ))}
-          <button
-            type="button"
-            className={`${styles.target} ${found ? styles.found : ""}`}
-            onClick={win}
-            aria-label={getBuiltinCharacter(round.target).name}
-          >
-            {getBuiltinCharacter(round.target).render("happy")}
-          </button>
-        </div>
-      )}
+      <FindRound key={index} round={round} onFound={() => setIndex((i) => i + 1)} />
     </div>
   );
 }

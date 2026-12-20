@@ -15,9 +15,7 @@ const BARS = [
   { name: "Mi", freq: 329.63, color: "#ffd166" },
   { name: "Sol", freq: 392.0, color: "#4cc26b" },
   { name: "La", freq: 440.0, color: "#5ab0d4" },
-  { name: "Do", freq: 523.25, color: "#7aa2e3" },
-  { name: "Re", freq: 587.33, color: "#b388eb" },
-  { name: "Mi", freq: 659.25, color: "#f582ae" },
+  { name: "Do", freq: 523.25, color: "#f582ae" },
 ];
 
 export function MusicActivity({ onExit }: Props) {
@@ -45,17 +43,14 @@ export function MusicActivity({ onExit }: Props) {
         onBack={onExit}
         holdBack
       />
-      <p className={styles.hint}>Tap the bars</p>
+      <p className={styles.hint}>Tap a color to play</p>
       <div className={styles.rack}>
         {BARS.map((bar, i) => (
           <button
             key={`${bar.freq}-${i}`}
             type="button"
             className={`${styles.bar} ${lit === i ? styles.lit : ""}`}
-            style={{
-              background: bar.color,
-              height: `${58 + i * 5}%`,
-            }}
+            style={{ background: bar.color }}
             onPointerDown={() => play(i, bar.freq)}
             aria-label={bar.name}
           />

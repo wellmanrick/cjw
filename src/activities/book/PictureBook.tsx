@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ActivityHeader } from "@/components/ActivityHeader";
 import { speak, setMuted as setSoundMuted, unlockAudio } from "@/lib/sound";
@@ -37,6 +37,8 @@ function resolveBookAsset(src: string) {
 export function PictureBook({ title, pages, onExit }: Props) {
   const { settings, update } = useSettings();
   const [page, setPage] = useState(0);
+  const swipeX = useRef<number | null>(null);
+  const swiped = useRef(false);
   useWakeLock(true);
   const current = pages[page];
   const currentSrc = resolveBookAsset(current.src);
@@ -66,6 +68,14 @@ export function PictureBook({ title, pages, onExit }: Props) {
     setPage((p) => Math.min(pages.length - 1, Math.max(0, p + dir)));
   };
 
+  const turnFromTap = (dir: 1 | -1) => {
+    if (swiped.current) {
+      swiped.current = false;
+      return;
+    }
+    go(dir);
+  };
+
   const atStart = page === 0;
   const atEnd = page === pages.length - 1;
 
@@ -79,7 +89,25 @@ export function PictureBook({ title, pages, onExit }: Props) {
         holdBack
       />
       <div className={styles.page}>
-        <div className={styles.frame}>
+        <div
+          className={styles.frame}
+          onPointerDown={(e) => {
+            swipeX.current = e.clientX;
+            swiped.current = false;
+          }}
+          onPointerUp={(e) => {
+            if (swipeX.current == null) return;
+            const dx = e.clientX - swipeX.current;
+            swipeX.current = null;
+            if (dx <= -48) {
+              swiped.current = true;
+              go(1);
+            } else if (dx >= 48) {
+              swiped.current = true;
+              go(-1);
+            }
+          }}
+        >
           {current.sprite ? (
             <svg
               key={`sprite-${page}`}
@@ -108,19 +136,28 @@ export function PictureBook({ title, pages, onExit }: Props) {
           <button
             type="button"
             className={`${styles.hot} ${styles.hotBack}`}
-            onClick={() => go(-1)}
+            onClick={() => turnFromTap(-1)}
             disabled={atStart}
             aria-label="Previous page"
           />
           <button
             type="button"
             className={`${styles.hot} ${styles.hotNext}`}
-            onClick={() => go(1)}
+            onClick={() => turnFromTap(1)}
             disabled={atEnd}
             aria-label="Next page"
           />
         </div>
-        <p className={styles.line}>{current.line}</p>
+        <button
+          type="button"
+          className={styles.line}
+          onClick={() => {
+            unlockAudio();
+            speak(current.line);
+          }}
+        >
+          {current.line}
+        </button>
         <div className={styles.nav}>
           <button
             type="button"

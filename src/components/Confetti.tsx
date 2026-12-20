@@ -26,7 +26,7 @@ function makePieces(): ConfettiPiece[] {
 
 /** A full-screen shower of falling confetti. Used by every celebration. */
 export function Confetti() {
-  const pieces = useMemo(makePieces, []);
+  const pieces = useMemo(() => makePieces(), []);
   return (
     <div className={styles.confettiLayer} aria-hidden>
       {pieces.map((p, i) => (

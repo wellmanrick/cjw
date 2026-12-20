@@ -15,11 +15,12 @@ the dumpster, the digger scoops, the dozer pushes, the dump truck tips, the
 airplane takes off, the school bus rolls.
 
 ### Match
-Six big cards. Find two the same. No timer, no buzzers.
+Six big cards. Find two the same. Each flip says the friend’s name.
+No timer, no buzzers. The next round picks three new trucks.
 
 ### Find
 Hide-and-seek behind three hills, then a calm “where’s the airplane?” scene.
-Big targets. Wrong taps do almost nothing.
+Big targets. A wrong tap gives a gentle hint so the friend peeks out.
 
 ### Naples
 Christmas break and New Year's in warm Naples. Shorts and sun hats, the pier,
@@ -47,7 +48,7 @@ A potty-training cheer button. Tap **I went potty!** for confetti and a flush.
 
 ## Parent notes
 
-- Mute toggle on every screen
+- Mute toggle on the home screen and every activity
 - Hold ~2 seconds to leave a play activity
 - Settings (mute, last timer, chosen character) persist on-device
 - Uploaded photos for the timer live in IndexedDB
