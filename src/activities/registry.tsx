@@ -27,7 +27,7 @@ export interface ActivityDef {
   group: ActivityGroup;
   /** Artwork shown on the home screen tile. */
   icon: ReactNode;
-  Component: ComponentType<{ onExit: () => void }>;
+  Component: ComponentType<{ onExit: () => void; fromParent?: boolean }>;
 }
 
 const INK = "#5b4238";

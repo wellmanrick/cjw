@@ -48,11 +48,15 @@ A potty-training cheer button. Tap **I went potty!** for confetti and a flush.
 
 ## Parent notes
 
-- Mute toggle on the home screen and every activity
-- Hold ~2 seconds to leave a play activity
-- Settings (mute, last timer, chosen character) persist on-device
+- The play screen shows up to six games, with the next game featured
+- Hold **Grown-up** to mute, choose games, set the play order, and start a game to hand over
+- Hold ~2 seconds to leave a play activity. The phone back button stays in the game
+- The timer on the play screen uses the last friend and length. Set those up from the grown-up screen
+- Bubbles are tap-to-pop. Shake and blow stay off until a grown-up turns them on
+- Settings persist on-device
 - Uploaded photos for the timer live in IndexedDB
-- Screen stays awake during the timer
+- The screen stays awake during activities
+- Add to the home screen for full screen and offline play after the first visit
 
 ## Development
 

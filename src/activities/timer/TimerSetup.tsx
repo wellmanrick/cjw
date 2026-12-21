@@ -44,7 +44,7 @@ export function TimerSetup({
 
   return (
     <div className={`screen ${styles.setupScreen}`}>
-      <ActivityHeader title="Timer" muted={muted} onToggleMute={onToggleMute} onBack={onBack} />
+      <ActivityHeader title="Timer" muted={muted} onToggleMute={onToggleMute} onBack={onBack} holdBack />
 
       <section>
         <h2 className={styles.sectionLabel}>Who hides?</h2>

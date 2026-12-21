@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { playCelebration, setMuted as setSoundMuted, unlockAudio } from "@/lib/sound";
 import { useSettings } from "@/lib/useSettings";
 import { Celebration } from "./Celebration";
+import { TimerReady } from "./TimerReady";
 import { TimerRunning } from "./TimerRunning";
 import { TimerSetup } from "./TimerSetup";
 import { builtinCharacters } from "./characters";
@@ -14,9 +15,10 @@ function resolveCharacter(characterId: string): string {
 
 interface Props {
   onExit: () => void;
+  fromParent?: boolean;
 }
 
-export function TimerActivity({ onExit }: Props) {
+export function TimerActivity({ onExit, fromParent = false }: Props) {
   const { settings, update } = useSettings();
   const [activeCharacterId, setActiveCharacterId] = useState<string | null>(null);
   const timer = useCountdown();
@@ -67,6 +69,19 @@ export function TimerActivity({ onExit }: Props) {
           timer.start(timer.totalMs);
         }}
         onDone={timer.reset}
+      />
+    );
+  }
+
+  if (!fromParent) {
+    return (
+      <TimerReady
+        characterId={settings.characterId}
+        durationMs={settings.lastDurationMs}
+        muted={settings.muted}
+        onToggleMute={() => update({ muted: !settings.muted })}
+        onStart={() => handleStart(settings.lastDurationMs)}
+        onBack={onExit}
       />
     );
   }

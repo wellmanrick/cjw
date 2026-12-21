@@ -139,14 +139,18 @@ export function PictureBook({ title, pages, onExit }: Props) {
             onClick={() => turnFromTap(-1)}
             disabled={atStart}
             aria-label="Previous page"
-          />
+          >
+            <ChevronLeft className={styles.turnIcon} strokeWidth={2.8} />
+          </button>
           <button
             type="button"
             className={`${styles.hot} ${styles.hotNext}`}
             onClick={() => turnFromTap(1)}
             disabled={atEnd}
             aria-label="Next page"
-          />
+          >
+            <ChevronRight className={styles.turnIcon} strokeWidth={2.8} />
+          </button>
         </div>
         <button
           type="button"
@@ -173,12 +177,12 @@ export function PictureBook({ title, pages, onExit }: Props) {
           </p>
           <button
             type="button"
-            className={styles.navBtn}
+            className={`${styles.navBtn} ${styles.navNext}`}
             onClick={() => go(1)}
             disabled={atEnd}
             aria-label="Next page"
           >
-            <ChevronRight className="size-8" strokeWidth={2.8} />
+            <ChevronRight className="size-10" strokeWidth={2.8} />
           </button>
         </div>
       </div>

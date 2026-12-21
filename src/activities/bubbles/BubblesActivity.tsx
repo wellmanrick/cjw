@@ -23,11 +23,13 @@ const COLORS = ["#5ec4d4", "#f582ae", "#f0c14a", "#6fbf73", "#7eb6e8", "#f0a0b8"
 const MAX_BUBBLES = 16;
 
 function spawn(id: number, y?: number): Bubble {
+  const r = 52 + Math.random() * 28;
+  const pad = 16;
   return {
     id,
-    x: 8 + Math.random() * 84,
+    x: pad + Math.random() * (100 - pad * 2),
     y: y ?? 108 + Math.random() * 16,
-    r: 58 + Math.random() * 34,
+    r,
     vy: 0.12 + Math.random() * 0.22,
     wobble: Math.random() * Math.PI * 2,
     color: COLORS[Math.floor(Math.random() * COLORS.length)],
@@ -35,15 +37,15 @@ function spawn(id: number, y?: number): Bubble {
 }
 
 const STARTER: Bubble[] = [
-  { id: 1, x: 24, y: 68, r: 86, vy: 0.1, wobble: 0.2, color: COLORS[0] },
-  { id: 2, x: 52, y: 40, r: 72, vy: 0.12, wobble: 1.1, color: COLORS[1] },
-  { id: 3, x: 76, y: 70, r: 78, vy: 0.09, wobble: 2.0, color: COLORS[2] },
-  { id: 4, x: 32, y: 86, r: 64, vy: 0.13, wobble: 0.7, color: COLORS[3] },
-  { id: 5, x: 68, y: 22, r: 70, vy: 0.11, wobble: 1.6, color: COLORS[4] },
-  { id: 6, x: 16, y: 36, r: 60, vy: 0.1, wobble: 2.4, color: COLORS[5] },
-  { id: 7, x: 84, y: 44, r: 66, vy: 0.12, wobble: 0.9, color: COLORS[0] },
-  { id: 8, x: 46, y: 78, r: 58, vy: 0.11, wobble: 1.8, color: COLORS[2] },
-  { id: 9, x: 60, y: 58, r: 62, vy: 0.1, wobble: 0.4, color: COLORS[4] },
+  { id: 1, x: 28, y: 68, r: 78, vy: 0.1, wobble: 0.2, color: COLORS[0] },
+  { id: 2, x: 52, y: 40, r: 68, vy: 0.12, wobble: 1.1, color: COLORS[1] },
+  { id: 3, x: 72, y: 70, r: 70, vy: 0.09, wobble: 2.0, color: COLORS[2] },
+  { id: 4, x: 34, y: 86, r: 60, vy: 0.13, wobble: 0.7, color: COLORS[3] },
+  { id: 5, x: 66, y: 22, r: 64, vy: 0.11, wobble: 1.6, color: COLORS[4] },
+  { id: 6, x: 22, y: 36, r: 58, vy: 0.1, wobble: 2.4, color: COLORS[5] },
+  { id: 7, x: 78, y: 44, r: 60, vy: 0.12, wobble: 0.9, color: COLORS[0] },
+  { id: 8, x: 46, y: 78, r: 56, vy: 0.11, wobble: 1.8, color: COLORS[2] },
+  { id: 9, x: 58, y: 58, r: 58, vy: 0.1, wobble: 0.4, color: COLORS[4] },
 ];
 
 export function BubblesActivity({ onExit }: Props) {
@@ -52,7 +54,6 @@ export function BubblesActivity({ onExit }: Props) {
   const [windy, setWindy] = useState(false);
   const nextId = useRef(STARTER.length + 1);
   const popping = useRef(new Set<number>());
-  const armed = useRef(false);
   useWakeLock(true);
 
   useEffect(() => {
@@ -80,7 +81,7 @@ export function BubblesActivity({ onExit }: Props) {
             ...b,
             y: b.y - b.vy * dt * 1.6,
             wobble: b.wobble + 0.04 * dt,
-            x: Math.min(92, Math.max(8, b.x + Math.sin(b.wobble) * 0.12)),
+            x: Math.min(84, Math.max(16, b.x + Math.sin(b.wobble) * 0.12)),
           }))
           .filter((b) => b.y > -15 && !popping.current.has(b.id));
         if (next.length < 8 && Math.random() < 0.05) {
@@ -95,6 +96,7 @@ export function BubblesActivity({ onExit }: Props) {
   }, []);
 
   useEffect(() => {
+    if (!settings.bubbleExtras) return;
     let motionOn = false;
     let lastShake = 0;
     let lastBlow = 0;
@@ -106,6 +108,7 @@ export function BubblesActivity({ onExit }: Props) {
     let baseline = 0.04;
     let samples = 0;
     const data = new Uint8Array(1024);
+    let cancelled = false;
 
     const onMotion = (e: DeviceMotionEvent) => {
       const a = e.acceleration;
@@ -149,62 +152,51 @@ export function BubblesActivity({ onExit }: Props) {
       raf = requestAnimationFrame(listenBlow);
     };
 
-    const arm = () => {
-      if (armed.current) return;
-      armed.current = true;
-      unlockAudio();
-      window.addEventListener("devicemotion", onMotion);
-      motionOn = true;
+    unlockAudio();
+    window.addEventListener("devicemotion", onMotion);
+    motionOn = true;
 
-      void (async () => {
-        try {
-          const DEM = DeviceMotionEvent as unknown as {
-            requestPermission?: () => Promise<string>;
-          };
-          if (typeof DEM.requestPermission === "function") {
-            await Promise.race([
-              DEM.requestPermission(),
-              new Promise<string>((resolve) => window.setTimeout(() => resolve("timeout"), 1200)),
-            ]);
-          }
-        } catch {
-          /* motion denied */
+    void (async () => {
+      try {
+        const permission = await navigator.permissions?.query({ name: "microphone" as PermissionName });
+        if (permission && permission.state !== "granted") return;
+      } catch {
+        // Some browsers cannot report microphone permission. The grown-up already allowed it.
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false,
+          },
+        });
+        if (cancelled) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
         }
-
-        try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false,
-            },
-          });
-          audioCtx = new AudioContext();
-          if (audioCtx.state === "suspended") await audioCtx.resume();
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 2048;
-          analyser.smoothingTimeConstant = 0.35;
-          source = audioCtx.createMediaStreamSource(stream);
-          source.connect(analyser);
-          raf = requestAnimationFrame(listenBlow);
-        } catch {
-          /* mic denied — shake + tap still work */
-        }
-      })();
-    };
-
-    const onFirst = () => arm();
-    document.addEventListener("pointerdown", onFirst, { passive: true });
+        audioCtx = new AudioContext();
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.35;
+        source = audioCtx.createMediaStreamSource(stream);
+        source.connect(analyser);
+        raf = requestAnimationFrame(listenBlow);
+      } catch {
+        /* mic denied — shake + tap still work */
+      }
+    })();
 
     return () => {
-      document.removeEventListener("pointerdown", onFirst);
+      cancelled = true;
       if (motionOn) window.removeEventListener("devicemotion", onMotion);
       cancelAnimationFrame(raf);
       source?.disconnect();
       stream?.getTracks().forEach((t) => t.stop());
       void audioCtx?.close();
     };
-  }, []);
+  }, [settings.bubbleExtras]);
 
   const pop = (id: number) => {
     unlockAudio();
