@@ -1,4 +1,4 @@
-const CACHE = "toddler-time-v1";
+const CACHE = "toddler-time-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

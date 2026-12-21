@@ -416,7 +416,7 @@ export function playPeek() {
   playSongEvent(ctx, { at: 0, freq: 783.99, beats: 0.55, gain: 0.16, voice: "melody" }, 0.4, now + 0.14);
 }
 
-/** Warm recorded voice — Atlas for the book, Luna for the games. */
+/** Warm recorded voice. Books keep their own narration; games use a softer speaking voice. */
 const VOICE_CLIPS: Record<string, string> = {
   "Trash truck": "/voice/trash-truck.mp3",
   "Digger": "/voice/digger.mp3",
