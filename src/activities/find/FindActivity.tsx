@@ -78,6 +78,8 @@ function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
         <div className={styles.yard}>
           <div className={styles.sky} aria-hidden />
           <div className={styles.sun} aria-hidden />
+          <span className={`${styles.cloud} ${styles.cloudLeft}`} aria-hidden />
+          <span className={`${styles.cloud} ${styles.cloudRight}`} aria-hidden />
           <div className={styles.hills}>
             {HILLS.map((hill, i) => {
               const hiddenHere = i === hideAt;
@@ -110,15 +112,25 @@ function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
           <span className={styles.sceneSky} aria-hidden />
           <span className={styles.sceneGrass} aria-hidden />
           <span className={`${styles.prop} ${styles.sunProp}`} aria-hidden />
+          <span className={`${styles.cloud} ${styles.sceneCloud}`} aria-hidden />
           <button
             type="button"
             className={`${styles.tree} ${wiggle === 9 ? styles.wiggle : ""}`}
             onClick={() => miss(9)}
             aria-label="Tree"
           >
-            <span className={styles.treeTop} />
-            <span className={styles.treeTrunk} />
+            <svg viewBox="0 0 80 120" width="100%" height="100%" aria-hidden>
+              <rect x="32" y="68" width="16" height="48" rx="4" fill="#a56b3c" stroke="#5b4238" strokeWidth="3" />
+              <circle cx="28" cy="52" r="22" fill="#5eaa62" stroke="#5b4238" strokeWidth="3" />
+              <circle cx="54" cy="50" r="20" fill="#79c270" stroke="#5b4238" strokeWidth="3" />
+              <circle cx="40" cy="32" r="22" fill="#8fd07a" stroke="#5b4238" strokeWidth="3" />
+              <circle cx="34" cy="28" r="5" fill="#fff" opacity="0.35" />
+            </svg>
           </button>
+          <span className={styles.bush} aria-hidden>
+            <span />
+            <span />
+          </span>
           {round.decoys.map((id, i) => (
             <button
               key={id}

@@ -44,63 +44,125 @@
   z-index: 1;
 }
 
+.cloud {
+  position: absolute;
+  background: #fff;
+  border: 3px solid #5b4238;
+  border-radius: 999px;
+  z-index: 1;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border: 3px solid #5b4238;
+  border-radius: 50%;
+}
+
+.cloudLeft {
+  top: 16%;
+  left: 8%;
+  width: 72px;
+  height: 22px;
+}
+
+.cloudLeft::before {
+  width: 28px;
+  height: 28px;
+  left: 10px;
+  top: -16px;
+}
+
+.cloudLeft::after {
+  width: 22px;
+  height: 22px;
+  right: 12px;
+  top: -12px;
+}
+
+.cloudRight {
+  top: 28%;
+  right: 22%;
+  width: 54px;
+  height: 16px;
+}
+
+.cloudRight::before {
+  width: 22px;
+  height: 22px;
+  left: 8px;
+  top: -12px;
+}
+
+.cloudRight::after {
+  width: 16px;
+  height: 16px;
+  right: 8px;
+  top: -8px;
+}
+
 .yard::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 28%;
+  height: 18%;
   background: #9ccc6e;
   border-top: 3px solid #5b4238;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .hills {
   position: absolute;
   left: 2%;
   right: 2%;
-  bottom: 16%;
-  height: 46%;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 1.05fr;
-  align-items: end;
-  gap: 6px;
+  bottom: 10%;
+  height: 32%;
+  display: flex;
+  align-items: flex-end;
   z-index: 2;
 }
 
 .hill {
   position: relative;
+  flex: 1;
+  margin: 0 -5%;
   border: 4px solid #5b4238;
   border-bottom: 0;
-  border-radius: 50% 50% 12px 12px / 42% 42% 12px 12px;
+  border-radius: 50% 50% 0 0 / 62% 62% 0 0;
   padding: 0;
   overflow: visible;
-  box-shadow: inset 0 10px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 12px 0 rgba(255, 255, 255, 0.22);
 }
 
+.hill:first-child { margin-left: 0; }
+.hill:last-child { margin-right: 0; }
+
 .tall { height: 100%; }
-.mid { height: 82%; }
-.short { height: 68%; }
+.mid { height: 80%; }
+.short { height: 66%; }
 
 .friend {
   position: absolute;
-  left: 8%;
-  width: 84%;
-  z-index: 1;
+  left: 6%;
+  width: 88%;
+  z-index: 4;
   pointer-events: none;
 }
 
 .friendPeek {
-  top: -34%;
-  height: 52%;
-  z-index: 3;
+  top: -52%;
+  height: 70%;
   animation: peekUp 0.45s ease-out;
 }
 
 .friendFound {
-  top: -38%;
-  height: 58%;
-  z-index: 3;
+  top: -58%;
+  height: 78%;
   animation: pop 0.45s ease-out;
 }
 
@@ -169,37 +231,66 @@
   z-index: 1;
 }
 
+.sceneCloud {
+  top: 22%;
+  left: 10%;
+  width: 68px;
+  height: 20px;
+}
+
+.sceneCloud::before {
+  width: 26px;
+  height: 26px;
+  left: 10px;
+  top: -15px;
+}
+
+.sceneCloud::after {
+  width: 20px;
+  height: 20px;
+  right: 10px;
+  top: -11px;
+}
+
 .tree {
   position: absolute;
-  left: 6%;
-  bottom: 28%;
-  width: 72px;
-  height: 110px;
+  left: 4%;
+  bottom: 26%;
+  width: 92px;
+  height: 132px;
   padding: 0;
   background: transparent;
   z-index: 2;
 }
 
-.treeTop {
+.bush {
   position: absolute;
-  left: 4px;
-  top: 0;
-  width: 64px;
-  height: 72px;
-  border-radius: 50% 50% 42% 42%;
-  background: #79c270;
+  right: 7%;
+  bottom: 30%;
+  width: 62px;
+  height: 36px;
+  z-index: 1;
+}
+
+.bush span {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: #6fbf68;
   border: 3px solid #5b4238;
 }
 
-.treeTrunk {
-  position: absolute;
-  left: 28px;
-  bottom: 0;
-  width: 16px;
-  height: 42px;
-  background: #a56b3c;
-  border: 3px solid #5b4238;
-  border-radius: 0 0 4px 4px;
+.bush span:first-child {
+  left: 0;
+  width: 34px;
+  height: 28px;
+}
+
+.bush span:last-child {
+  right: 0;
+  width: 38px;
+  height: 32px;
+  background: #79c270;
 }
 
 .decoy,
