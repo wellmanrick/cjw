@@ -76,27 +76,11 @@
   height: 100%;
 }
 
-.window {
+.doorArt {
   position: absolute;
-  left: 50%;
-  top: 12%;
-  width: 46%;
-  height: 20%;
-  margin-left: -23%;
-  border-radius: 18px 18px 10px 10px;
-  background: #dff4fb;
-  border: 3px solid #5b4238;
-  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.35);
-}
-
-.panelLine {
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  top: 42%;
-  bottom: 12%;
-  border: 3px solid rgba(91, 66, 56, 0.35);
-  border-radius: 16px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .panel {
@@ -111,15 +95,3 @@
   transform: translateY(-108%);
 }
 
-.knob {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  width: 22px;
-  height: 22px;
-  margin-top: -11px;
-  border-radius: 50%;
-  background: #fff8e8;
-  border: 3px solid #5b4238;
-  box-shadow: 0 2px 0 rgba(91, 66, 56, 0.2);
-}

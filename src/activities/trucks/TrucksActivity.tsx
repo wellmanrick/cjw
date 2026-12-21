@@ -137,6 +137,10 @@ export function TrucksActivity({ onExit }: Props) {
         <div className={styles.sky} />
         <Sun />
         <Clouds />
+        <svg className={styles.yardHills} viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden>
+          <path d="M 0 90 Q 50 28 120 52 Q 190 8 270 46 Q 340 18 400 48 L 400 90 Z" fill="#b7d98a" stroke={INK} strokeWidth="3" />
+          <path d="M 0 90 Q 80 48 160 70 Q 250 40 400 68 L 400 90 Z" fill="#9ccc6e" />
+        </svg>
         <div className={styles.ground} />
         {kind === "bus" && (
           <div className={styles.road} aria-hidden>

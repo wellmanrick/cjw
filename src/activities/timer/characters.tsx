@@ -75,50 +75,55 @@ function Shine({ cx, cy, r }: { cx: number; cy: number; r: number }) {
   return <ellipse cx={cx - r * 0.4} cy={cy - r * 0.5} rx={r * 0.32} ry={r * 0.2} fill="#fff" opacity="0.35" transform={`rotate(-25 ${cx - r * 0.4} ${cy - r * 0.5})`} />;
 }
 
-/** Face drawn in the cab window, sized so it still reads on a small picker tile. */
-function CabFace({ mood, cx, cy }: { mood: Mood; cx: number; cy: number }) {
+/** Big round face that still reads when the vehicle is a small tile. */
+function CabFace({ mood, cx, cy, s = 1 }: { mood: Mood; cx: number; cy: number; s?: number }) {
   if (mood === "party") {
     return (
       <g>
-        <path d={`M ${cx - 9} ${cy - 2} q 3.5 -5.5 7 0`} stroke={INK} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <path d={`M ${cx + 2} ${cy - 2} q 3.5 -5.5 7 0`} stroke={INK} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <path d={`M ${cx - 6} ${cy + 3} q 6 8 12 0 z`} fill="#7c2d3e" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+        <path d={`M ${cx - 10 * s} ${cy - 2 * s} q ${4 * s} ${-6 * s} ${8 * s} 0`} stroke={INK} strokeWidth={2.6 * s} fill="none" strokeLinecap="round" />
+        <path d={`M ${cx + 2 * s} ${cy - 2 * s} q ${4 * s} ${-6 * s} ${8 * s} 0`} stroke={INK} strokeWidth={2.6 * s} fill="none" strokeLinecap="round" />
+        <path d={`M ${cx - 7 * s} ${cy + 3 * s} q ${7 * s} ${9 * s} ${14 * s} 0 z`} fill="#7c2d3e" stroke={INK} strokeWidth={1.7 * s} strokeLinejoin="round" />
+        <ellipse cx={cx - 12 * s} cy={cy + 4 * s} rx={3.2 * s} ry={2 * s} fill="#f4a0a8" opacity="0.8" />
+        <ellipse cx={cx + 12 * s} cy={cy + 4 * s} rx={3.2 * s} ry={2 * s} fill="#f4a0a8" opacity="0.8" />
       </g>
     );
   }
   return (
     <g>
       <g className={styles.blinkGroup}>
-        <ellipse cx={cx - 5.5} cy={cy - 2} rx="3.4" ry="4.1" fill="#fff" stroke={INK} strokeWidth="1.4" />
-        <ellipse cx={cx + 5.5} cy={cy - 2} rx="3.4" ry="4.1" fill="#fff" stroke={INK} strokeWidth="1.4" />
-        <circle cx={cx - 4.8} cy={cy - 1.2} r="1.9" fill={INK} />
-        <circle cx={cx + 6.2} cy={cy - 1.2} r="1.9" fill={INK} />
-        <circle cx={cx - 4.2} cy={cy - 2.2} r="0.7" fill="#fff" />
-        <circle cx={cx + 6.8} cy={cy - 2.2} r="0.7" fill="#fff" />
+        <ellipse cx={cx - 6.2 * s} cy={cy - 2.2 * s} rx={4.1 * s} ry={4.8 * s} fill="#fff" stroke={INK} strokeWidth={1.5 * s} />
+        <ellipse cx={cx + 6.2 * s} cy={cy - 2.2 * s} rx={4.1 * s} ry={4.8 * s} fill="#fff" stroke={INK} strokeWidth={1.5 * s} />
+        <circle cx={cx - 5.3 * s} cy={cy - 1.3 * s} r={2.2 * s} fill={INK} />
+        <circle cx={cx + 7.1 * s} cy={cy - 1.3 * s} r={2.2 * s} fill={INK} />
+        <circle cx={cx - 4.6 * s} cy={cy - 2.5 * s} r={0.9 * s} fill="#fff" />
+        <circle cx={cx + 7.8 * s} cy={cy - 2.5 * s} r={0.9 * s} fill="#fff" />
       </g>
+      <ellipse cx={cx - 11.5 * s} cy={cy + 3.4 * s} rx={3 * s} ry={1.8 * s} fill="#f4a0a8" opacity="0.75" />
+      <ellipse cx={cx + 11.5 * s} cy={cy + 3.4 * s} rx={3 * s} ry={1.8 * s} fill="#f4a0a8" opacity="0.75" />
       {mood === "excited" ? (
-        <path d={`M ${cx - 4.5} ${cy + 4.5} q 4.5 5.5 9 0 z`} fill="#7c2d3e" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={`M ${cx - 5 * s} ${cy + 4.6 * s} q ${5 * s} ${6.2 * s} ${10 * s} 0 z`} fill="#7c2d3e" stroke={INK} strokeWidth={1.6 * s} strokeLinejoin="round" />
       ) : (
-        <path d={`M ${cx - 5} ${cy + 4.5} q 5 4.5 10 0`} stroke={INK} strokeWidth="2.1" fill="none" strokeLinecap="round" />
+        <path d={`M ${cx - 5.6 * s} ${cy + 4.8 * s} q ${5.6 * s} ${5.2 * s} ${11.2 * s} 0`} stroke={INK} strokeWidth={2.3 * s} fill="none" strokeLinecap="round" />
       )}
     </g>
   );
 }
 
 function GroundShadow() {
-  return <ellipse cx="50" cy="93" rx="38" ry="3.6" fill="rgba(61,44,41,0.12)" />;
+  return <ellipse cx="50" cy="94" rx="40" ry="3.8" fill="rgba(61,44,41,0.14)" />;
 }
 
-function RoadWheel({ cx, cy = 80, r = 11 }: { cx: number; cy?: number; r?: number }) {
+function RoadWheel({ cx, cy = 81, r = 12 }: { cx: number; cy?: number; r?: number }) {
   return (
     <g className={styles.wheelSpin}>
-      <circle cx={cx} cy={cy} r={r} fill="#4f4a48" stroke={INK} strokeWidth="2.6" />
-      <circle cx={cx} cy={cy} r={r * 0.38} fill="#efeae4" stroke={INK} strokeWidth="1.7" />
-      <g stroke="#efeae4" strokeWidth="2" strokeLinecap="round">
-        <path d={`M ${cx} ${cy - r + 2.2} L ${cx} ${cy - r * 0.52}`} />
-        <path d={`M ${cx} ${cy + r * 0.52} L ${cx} ${cy + r - 2.2}`} />
-        <path d={`M ${cx - r + 2.2} ${cy} L ${cx - r * 0.52} ${cy}`} />
-        <path d={`M ${cx + r * 0.52} ${cy} L ${cx + r - 2.2} ${cy}`} />
+      <circle cx={cx} cy={cy} r={r} fill="#3c3836" stroke={INK} strokeWidth="2.6" />
+      <circle cx={cx} cy={cy} r={r - 3.4} fill="#5a5450" />
+      <circle cx={cx} cy={cy} r={r * 0.34} fill="#f3eee8" stroke={INK} strokeWidth="1.6" />
+      <g stroke="#f3eee8" strokeWidth="2.1" strokeLinecap="round">
+        <path d={`M ${cx} ${cy - r + 2.4} L ${cx} ${cy - r * 0.46}`} />
+        <path d={`M ${cx} ${cy + r * 0.46} L ${cx} ${cy + r - 2.4}`} />
+        <path d={`M ${cx - r + 2.4} ${cy} L ${cx - r * 0.46} ${cy}`} />
+        <path d={`M ${cx + r * 0.46} ${cy} L ${cx + r - 2.4} ${cy}`} />
       </g>
     </g>
   );
@@ -127,8 +132,8 @@ function RoadWheel({ cx, cy = 80, r = 11 }: { cx: number; cy?: number; r?: numbe
 function TrackRoller({ cx, cy }: { cx: number; cy: number }) {
   return (
     <g className={styles.wheelSpin}>
-      <circle cx={cx} cy={cy} r="4.6" fill="#efeae4" stroke={INK} strokeWidth="1.7" />
-      <path d={`M ${cx} ${cy - 4.6} L ${cx} ${cy + 4.6} M ${cx - 4.6} ${cy} L ${cx + 4.6} ${cy}`} stroke={INK} strokeWidth="1.3" />
+      <circle cx={cx} cy={cy} r="5" fill="#f3eee8" stroke={INK} strokeWidth="1.7" />
+      <circle cx={cx} cy={cy} r="1.7" fill={INK} />
     </g>
   );
 }
@@ -454,21 +459,20 @@ function Bus({ mood }: { mood: Mood }) {
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%">
       <GroundShadow />
-      <rect x="6" y="22" width="88" height="52" rx="12" fill="#ffbf1f" stroke={INK} strokeWidth="2.8" />
-      <path d="M 10 24 Q 18 16 34 16 L 78 16 Q 90 16 92 26 L 10 26 Z" fill="#ffd56a" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-      <rect x="11" y="30" width="24" height="22" rx="5" fill="#cdeefd" stroke={INK} strokeWidth="2" />
-      <CabFace mood={mood} cx={23} cy={41} />
-      <rect x="40" y="32" width="16" height="16" rx="3.5" fill="#cdeefd" stroke={INK} strokeWidth="1.9" />
-      <rect x="60" y="32" width="16" height="16" rx="3.5" fill="#cdeefd" stroke={INK} strokeWidth="1.9" />
-      <rect x="79" y="32" width="10" height="16" rx="3" fill="#cdeefd" stroke={INK} strokeWidth="1.9" />
-      <path d="M 14 48 q 8 -10 16 -12" stroke="#fff" strokeWidth="2.2" fill="none" opacity="0.7" />
-      <rect x="6" y="56" width="88" height="6" fill="#e0a100" />
-      <path d="M 6 56 H 94" stroke={INK} strokeWidth="1.4" opacity="0.35" />
-      <rect x="2" y="36" width="8" height="12" rx="2" fill="#e85d4a" stroke={INK} strokeWidth="1.8" />
-      <circle cx="14" cy="66" r="3.2" fill="#e85d4a" stroke={INK} strokeWidth="1.6" />
-      <circle cx="86" cy="66" r="3.2" fill="#ffd56a" stroke={INK} strokeWidth="1.6" />
-      <RoadWheel cx={28} cy={80} />
-      <RoadWheel cx={72} cy={80} />
+      <path d="M 8 34 Q 8 16 26 14 L 74 14 Q 92 16 92 34 L 92 66 Q 92 74 84 74 L 16 74 Q 8 74 8 66 Z" fill="#f6c445" stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
+      <path d="M 14 18 Q 28 12 50 12 Q 74 12 86 20 L 86 28 L 14 28 Z" fill="#ffe08a" />
+      <rect x="12" y="30" width="26" height="24" rx="6" fill="#d7f3fc" stroke={INK} strokeWidth="2.1" />
+      <CabFace mood={mood} cx={25} cy={42} />
+      <rect x="42" y="32" width="15" height="18" rx="4" fill="#d7f3fc" stroke={INK} strokeWidth="1.9" />
+      <rect x="60" y="32" width="15" height="18" rx="4" fill="#d7f3fc" stroke={INK} strokeWidth="1.9" />
+      <rect x="78" y="32" width="10" height="18" rx="3.5" fill="#d7f3fc" stroke={INK} strokeWidth="1.9" />
+      <path d="M 16 50 q 8 -12 16 -14" stroke="#fff" strokeWidth="2.3" fill="none" opacity="0.75" />
+      <rect x="8" y="56" width="84" height="7" rx="2" fill="#e09a12" />
+      <rect x="1" y="34" width="9" height="14" rx="2.5" fill="#e4574d" stroke={INK} strokeWidth="1.8" />
+      <circle cx="16" cy="67" r="3.4" fill="#e4574d" stroke={INK} strokeWidth="1.6" />
+      <circle cx="84" cy="67" r="3.4" fill="#ffe08a" stroke={INK} strokeWidth="1.6" />
+      <RoadWheel cx={28} cy={82} r={12} />
+      <RoadWheel cx={72} cy={82} r={12} />
     </svg>
   );
 }
@@ -544,24 +548,26 @@ function Digger({ mood }: { mood: Mood }) {
     <svg viewBox="0 0 100 100" width="100%" height="100%">
       <GroundShadow />
       <g className={styles.armBob}>
-        <path d="M 50 50 L 72 20 L 81 26 L 60 56 Z" fill="#f0b429" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M 72 20 L 90 38 L 84 45 L 67 28 Z" fill="#ffd166" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M 84 40 Q 97 44 93 60 Q 84 64 79 54 Z" fill="#8d99a6" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-        <path d="M 84 56 L 90 54" stroke={INK} strokeWidth="1.6" strokeLinecap="round" />
-        <circle cx="73" cy="23" r="2.6" fill="#efeae4" stroke={INK} strokeWidth="1.4" />
-        <circle cx="85" cy="42" r="2.4" fill="#efeae4" stroke={INK} strokeWidth="1.4" />
+        <path d="M 48 52 L 70 16 L 82 22 L 62 58 Z" fill="#f0b429" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M 70 16 L 92 36 L 84 46 L 64 28 Z" fill="#ffe08a" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M 62 34 L 78 30" stroke="#c98412" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M 84 40 Q 99 46 94 64 Q 82 68 78 54 Q 80 46 84 40 Z" fill="#8e9aa6" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M 84 58 L 92 55" stroke={INK} strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="72" cy="20" r="3" fill="#f3eee8" stroke={INK} strokeWidth="1.5" />
+        <circle cx="86" cy="42" r="2.8" fill="#f3eee8" stroke={INK} strokeWidth="1.5" />
       </g>
-      <rect x="8" y="46" width="50" height="26" rx="7" fill="#ffbf1f" stroke={INK} strokeWidth="2.7" />
-      <rect x="8" y="46" width="50" height="8" rx="4" fill="#ffd56a" />
-      <rect x="12" y="26" width="32" height="30" rx="7" fill="#ffe08a" stroke={INK} strokeWidth="2.6" />
-      <rect x="16" y="31" width="24" height="18" rx="4" fill="#cdeefd" stroke={INK} strokeWidth="1.9" />
-      <CabFace mood={mood} cx={28} cy={40} />
-      <rect x="50" y="52" width="16" height="18" rx="3" fill="#e0a100" stroke={INK} strokeWidth="2.2" />
-      <path d="M 54 57 h 8 M 54 61 h 8 M 54 65 h 8" stroke={INK} strokeWidth="1.3" opacity="0.4" />
-      <rect x="6" y="70" width="76" height="18" rx="9" fill="#4f4a48" stroke={INK} strokeWidth="2.6" />
-      <TrackRoller cx={20} cy={79} />
-      <circle cx="44" cy="79" r="4.4" fill="#efeae4" stroke={INK} strokeWidth="1.7" />
-      <TrackRoller cx={68} cy={79} />
+      <path d="M 8 50 Q 8 44 16 44 L 54 44 Q 62 44 62 52 L 62 68 L 8 68 Z" fill="#f6c445" stroke={INK} strokeWidth="2.7" strokeLinejoin="round" />
+      <path d="M 10 46 H 58" stroke="#ffe08a" strokeWidth="4" strokeLinecap="round" />
+      <path d="M 12 24 Q 12 18 20 18 L 40 18 Q 48 18 48 26 L 48 52 L 12 52 Z" fill="#ffe08a" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <rect x="16" y="24" width="28" height="22" rx="6" fill="#d7f3fc" stroke={INK} strokeWidth="2" />
+      <CabFace mood={mood} cx={30} cy={35} />
+      <rect x="50" y="50" width="18" height="18" rx="4" fill="#e09a12" stroke={INK} strokeWidth="2.2" />
+      <path d="M 54 56 h 10 M 54 60 h 10 M 54 64 h 10" stroke={INK} strokeWidth="1.3" opacity="0.35" />
+      <rect x="4" y="68" width="80" height="20" rx="10" fill="#3c3836" stroke={INK} strokeWidth="2.6" />
+      <path d="M 10 72 H 78" stroke="#5a5450" strokeWidth="2" />
+      <TrackRoller cx={18} cy={78} />
+      <circle cx="44" cy="78" r="4.6" fill="#f3eee8" stroke={INK} strokeWidth="1.7" />
+      <TrackRoller cx={70} cy={78} />
     </svg>
   );
 }
@@ -650,18 +656,19 @@ function TrashTruck({ mood }: { mood: Mood }) {
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%">
       <GroundShadow />
-      <rect x="34" y="18" width="58" height="54" rx="8" fill="#5fbf68" stroke={INK} strokeWidth="2.8" />
-      <rect x="34" y="18" width="58" height="12" rx="6" fill="#86d48a" />
-      <path d="M 42 38 h 42 M 42 47 h 42 M 42 56 h 42" stroke={INK} strokeWidth="1.6" opacity="0.22" />
-      <path d="M 86 28 h 8 v 30 h -8" fill="#4ea356" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M 5 46 Q 5 32 16 32 L 36 32 L 40 48 L 40 72 L 5 72 Z" fill="#4ea356" stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
-      <rect x="10" y="38" width="24" height="20" rx="4.5" fill="#cdeefd" stroke={INK} strokeWidth="2" />
-      <path d="M 13 54 q 8 -10 16 -12" stroke="#fff" strokeWidth="2.1" fill="none" opacity="0.7" />
-      <CabFace mood={mood} cx={22} cy={48} />
-      <circle cx="11" cy="64" r="3.2" fill="#ffd166" stroke={INK} strokeWidth="1.6" />
-      <rect x="5" y="68" width="87" height="5" fill="#3f8a48" />
-      <RoadWheel cx={24} />
-      <RoadWheel cx={74} />
+      <path d="M 36 28 Q 36 12 52 12 L 82 12 Q 94 12 94 26 L 94 68 L 36 68 Z" fill="#3fa36a" stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
+      <path d="M 42 16 Q 64 8 88 18" stroke="#8fd9a4" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <path d="M 44 34 h 42 M 44 44 h 42 M 44 54 h 42" stroke="#2d7a4e" strokeWidth="2" strokeLinecap="round" opacity="0.45" />
+      <path d="M 88 24 Q 98 28 96 48 Q 94 60 88 62 Z" fill="#2f8f5b" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M 4 48 Q 4 28 16 26 L 34 26 Q 42 28 42 42 L 42 70 L 4 70 Z" fill="#2f8f5b" stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
+      <path d="M 8 30 Q 18 24 32 30" stroke="#8fd9a4" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      <rect x="9" y="34" width="28" height="24" rx="7" fill="#d7f3fc" stroke={INK} strokeWidth="2.1" />
+      <path d="M 13 52 q 9 -12 18 -14" stroke="#fff" strokeWidth="2.2" fill="none" opacity="0.75" />
+      <CabFace mood={mood} cx={23} cy={46} />
+      <circle cx="10" cy="62" r="3.6" fill="#ffe08a" stroke={INK} strokeWidth="1.6" />
+      <rect x="4" y="66" width="90" height="6" rx="2" fill="#246b45" />
+      <RoadWheel cx={24} cy={82} />
+      <RoadWheel cx={74} cy={82} />
     </svg>
   );
 }
@@ -672,22 +679,22 @@ function Dozer({ mood }: { mood: Mood }) {
     <svg viewBox="0 0 100 100" width="100%" height="100%">
       <GroundShadow />
       <g className={styles.bladePush}>
-        <path d="M 3 44 L 16 38 L 16 80 L 3 76 Z" fill="#b7c4ce" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-        <rect x="2" y="46" width="9" height="28" rx="2" fill="#d5dee4" stroke={INK} strokeWidth="2.2" />
-        <path d="M 16 56 H 26 M 16 70 H 26" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M 2 40 Q 2 36 8 36 L 18 42 L 18 82 Q 8 86 2 80 Z" fill="#c5d0d8" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M 6 44 Q 10 42 14 48 L 14 74 Q 8 76 6 70 Z" fill="#e4edf2" />
+        <path d="M 18 54 H 28 M 18 70 H 28" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
       </g>
-      <rect x="24" y="50" width="60" height="22" rx="6" fill="#ffbf1f" stroke={INK} strokeWidth="2.6" />
-      <path d="M 34 28 H 60 V 54 H 34 Z" fill="#ffe08a" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
-      <rect x="32" y="22" width="30" height="8" rx="3" fill="#ffd56a" stroke={INK} strokeWidth="2.2" />
-      <rect x="38" y="33" width="18" height="16" rx="3.5" fill="#cdeefd" stroke={INK} strokeWidth="1.9" />
-      <CabFace mood={mood} cx={47} cy={41} />
-      <rect x="66" y="22" width="6" height="30" rx="2" fill="#8d99a6" stroke={INK} strokeWidth="2" />
-      <rect x="62" y="18" width="14" height="6" rx="2" fill="#6f7c86" stroke={INK} strokeWidth="1.8" />
-      <rect x="62" y="52" width="24" height="16" rx="3" fill="#f0b429" stroke={INK} strokeWidth="2.1" />
-      <rect x="18" y="70" width="72" height="18" rx="9" fill="#4f4a48" stroke={INK} strokeWidth="2.6" />
-      <TrackRoller cx={32} cy={79} />
-      <circle cx="54" cy="79" r="4.4" fill="#efeae4" stroke={INK} strokeWidth="1.7" />
-      <TrackRoller cx={76} cy={79} />
+      <path d="M 26 52 Q 26 46 34 46 L 84 46 Q 90 46 90 54 L 90 68 L 26 68 Z" fill="#f6c445" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M 34 22 Q 34 16 42 16 L 58 16 Q 66 16 66 24 L 66 54 L 34 54 Z" fill="#ffe08a" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M 32 16 H 68" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="38" y="24" width="24" height="22" rx="6" fill="#d7f3fc" stroke={INK} strokeWidth="2" />
+      <CabFace mood={mood} cx={50} cy={35} />
+      <rect x="70" y="18" width="7" height="30" rx="3" fill="#8e9aa6" stroke={INK} strokeWidth="2" />
+      <ellipse cx="73.5" cy="16" rx="7" ry="3.2" fill="#6f7c86" stroke={INK} strokeWidth="1.7" />
+      <rect x="66" y="50" width="22" height="16" rx="4" fill="#e09a12" stroke={INK} strokeWidth="2.1" />
+      <rect x="22" y="68" width="72" height="20" rx="10" fill="#3c3836" stroke={INK} strokeWidth="2.6" />
+      <TrackRoller cx={36} cy={78} />
+      <circle cx="58" cy="78" r="4.6" fill="#f3eee8" stroke={INK} strokeWidth="1.7" />
+      <TrackRoller cx={80} cy={78} />
     </svg>
   );
 }
@@ -698,17 +705,19 @@ function DumpTruck({ mood }: { mood: Mood }) {
     <svg viewBox="0 0 100 100" width="100%" height="100%">
       <GroundShadow />
       <g className="dumpBed">
-        <path d="M 34 34 L 92 26 L 95 64 L 34 68 Z" fill="#fb923c" stroke={INK} strokeWidth="2.7" strokeLinejoin="round" />
-        <path d="M 42 39 L 84 33 L 85 42 L 42 47 Z" fill="#fdba74" />
+        <path d="M 34 30 L 94 28 L 96 66 L 34 68 Z" fill="#f08a3a" stroke={INK} strokeWidth="2.7" strokeLinejoin="round" />
+        <path d="M 42 36 L 86 34 L 87 44 L 42 46 Z" fill="#ffc089" />
+        <path d="M 40 56 L 92 54" stroke="#d56d22" strokeWidth="2" opacity="0.45" />
       </g>
-      <path d="M 5 48 Q 5 32 16 32 L 34 32 L 38 48 L 38 72 L 5 72 Z" fill="#e85d4a" stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
-      <rect x="10" y="38" width="22" height="18" rx="4" fill="#cdeefd" stroke={INK} strokeWidth="2" />
-      <path d="M 13 52 q 7 -9 14 -11" stroke="#fff" strokeWidth="2.1" fill="none" opacity="0.7" />
-      <CabFace mood={mood} cx={21} cy={47} />
-      <circle cx="11" cy="64" r="3" fill="#ffd166" stroke={INK} strokeWidth="1.6" />
-      <rect x="5" y="68" width="34" height="5" fill="#c44738" />
-      <RoadWheel cx={22} />
-      <RoadWheel cx={70} />
+      <path d="M 4 50 Q 4 28 16 26 L 34 26 Q 42 28 42 44 L 42 72 L 4 72 Z" fill="#e4574d" stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
+      <path d="M 8 30 Q 18 24 32 30" stroke="#ffb0a8" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+      <rect x="9" y="34" width="26" height="22" rx="6" fill="#d7f3fc" stroke={INK} strokeWidth="2.1" />
+      <path d="M 13 51 q 8 -11 16 -13" stroke="#fff" strokeWidth="2.1" fill="none" opacity="0.75" />
+      <CabFace mood={mood} cx={22} cy={45} />
+      <circle cx="10" cy="63" r="3.4" fill="#ffe08a" stroke={INK} strokeWidth="1.6" />
+      <rect x="4" y="68" width="38" height="5" rx="2" fill="#c44738" />
+      <RoadWheel cx={22} cy={82} />
+      <RoadWheel cx={72} cy={82} />
     </svg>
   );
 }
@@ -717,24 +726,26 @@ function DumpTruck({ mood }: { mood: Mood }) {
 function Airplane({ mood }: { mood: Mood }) {
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%">
-      <ellipse cx="52" cy="92" rx="30" ry="3.4" fill="rgba(61,44,41,0.12)" />
-      <path d="M 74 40 L 92 16 L 96 26 L 84 46 Z" fill="#ef6b5a" stroke={INK} strokeWidth="2.3" strokeLinejoin="round" />
-      <path d="M 72 56 L 96 66 L 90 72 L 70 62 Z" fill="#ef6b5a" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-      <ellipse cx="46" cy="66" rx="24" ry="7" fill="#5eb3d6" stroke={INK} strokeWidth="2.3" />
-      <path d="M 18 50 Q 20 32 42 30 L 70 32 Q 84 36 82 50 Q 80 64 64 66 L 30 66 Q 16 62 18 50 Z" fill="#fff8ef" stroke={INK} strokeWidth="2.7" strokeLinejoin="round" />
-      <path d="M 24 46 Q 36 36 54 36" stroke="#fff" strokeWidth="2.6" fill="none" opacity="0.85" />
-      <path d="M 30 36 Q 38 30 50 33 L 50 50 L 30 50 Z" fill="#cdeefd" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <CabFace mood={mood} cx={40} cy={41} />
-      <circle cx="60" cy="46" r="3.4" fill="#cdeefd" stroke={INK} strokeWidth="1.5" />
-      <circle cx="70" cy="46" r="3.4" fill="#cdeefd" stroke={INK} strokeWidth="1.5" />
-      <ellipse cx="18" cy="50" rx="6" ry="8" fill="#ffe08a" stroke={INK} strokeWidth="2.1" />
+      <ellipse cx="54" cy="93" rx="32" ry="3.5" fill="rgba(61,44,41,0.14)" />
+      <path d="M 72 42 L 90 12 L 97 22 L 84 48 Z" fill="#e4574d" stroke={INK} strokeWidth="2.3" strokeLinejoin="round" />
+      <path d="M 70 58 L 97 68 L 90 76 L 68 64 Z" fill="#e4574d" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M 38 58 L 24 80 L 72 72 L 60 56 Z" fill="#4aa3c7" stroke={INK} strokeWidth="2.3" strokeLinejoin="round" />
+      <path d="M 20 52 Q 22 30 44 28 L 68 30 Q 84 34 82 52 Q 80 68 62 70 L 32 70 Q 16 66 20 52 Z" fill="#fff6ea" stroke={INK} strokeWidth="2.7" strokeLinejoin="round" />
+      <path d="M 28 44 Q 42 34 60 36" stroke="#fff" strokeWidth="3" fill="none" opacity="0.9" />
+      <path d="M 32 34 Q 40 28 52 32 L 52 52 L 32 52 Z" fill="#d7f3fc" stroke={INK} strokeWidth="2.1" strokeLinejoin="round" />
+      <CabFace mood={mood} cx={42} cy={42} s={0.92} />
+      <circle cx="60" cy="46" r="3.6" fill="#d7f3fc" stroke={INK} strokeWidth="1.5" />
+      <circle cx="70" cy="47" r="3.4" fill="#d7f3fc" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="20" cy="52" rx="7" ry="9" fill="#ffe08a" stroke={INK} strokeWidth="2.1" />
       <g className={styles.propellerSpin}>
-        <ellipse cx="7" cy="50" rx="2.4" ry="16" fill="#d6d3d1" stroke={INK} strokeWidth="2" />
-        <circle cx="7" cy="50" r="3.2" fill="#ffd166" stroke={INK} strokeWidth="1.6" />
+        <ellipse cx="8" cy="52" rx="2.8" ry="18" fill="#d5dee4" stroke={INK} strokeWidth="2" />
+        <circle cx="8" cy="52" r="3.6" fill="#f6c445" stroke={INK} strokeWidth="1.6" />
       </g>
-      <path d="M 40 66 V 76 M 62 66 V 76" stroke={INK} strokeWidth="2.2" />
-      <circle cx="40" cy="79" r="5" fill="#4f4a48" stroke={INK} strokeWidth="2" />
-      <circle cx="62" cy="79" r="5" fill="#4f4a48" stroke={INK} strokeWidth="2" />
+      <path d="M 40 70 V 80 M 62 70 V 80" stroke={INK} strokeWidth="2.3" strokeLinecap="round" />
+      <circle cx="40" cy="83" r="5.2" fill="#3c3836" stroke={INK} strokeWidth="2" />
+      <circle cx="62" cy="83" r="5.2" fill="#3c3836" stroke={INK} strokeWidth="2" />
+      <circle cx="40" cy="83" r="1.8" fill="#f3eee8" />
+      <circle cx="62" cy="83" r="1.8" fill="#f3eee8" />
     </svg>
   );
 }

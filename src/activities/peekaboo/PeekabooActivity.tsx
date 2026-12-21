@@ -94,9 +94,14 @@ export function PeekabooActivity({ onExit }: Props) {
               </span>
               <span className={styles.friend}>{friend.render(open ? "party" : "happy")}</span>
               <span className={styles.panel} aria-hidden>
-                <span className={styles.window} />
-                <span className={styles.panelLine} />
-                <span className={styles.knob} />
+                <svg className={styles.doorArt} viewBox="0 0 100 160" preserveAspectRatio="none">
+                  <rect width="100" height="160" fill={door.color} />
+                  <rect x="6" y="6" width="88" height="148" rx="8" fill="none" stroke="#5b4238" strokeWidth="3" />
+                  <path d="M 28 18 h 44 a 10 10 0 0 1 10 10 v 28 H 18 V 28 a 10 10 0 0 1 10 -10 z" fill="#dff4fb" stroke="#5b4238" strokeWidth="3" />
+                  <path d="M 34 24 q 10 -8 22 -2" stroke="#fff" strokeWidth="3" fill="none" opacity="0.7" />
+                  <rect x="16" y="68" width="68" height="76" rx="8" fill="none" stroke="#5b4238" strokeWidth="3" opacity="0.45" />
+                  <circle cx="78" cy="86" r="7" fill="#fff8e8" stroke="#5b4238" strokeWidth="3" />
+                </svg>
               </span>
             </button>
           );
