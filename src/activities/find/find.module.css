@@ -23,7 +23,7 @@
   overflow: hidden;
   border-radius: 28px;
   border: 4px solid #5b4238;
-  background: #b7d48a;
+  background: #cfe8f4;
 }
 
 .sky {
@@ -50,45 +50,37 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18%;
+  height: 28%;
   background: #9ccc6e;
   border-top: 3px solid #5b4238;
 }
 
 .hills {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 2%;
+  right: 2%;
   bottom: 16%;
-  height: 58%;
+  height: 46%;
   display: grid;
   grid-template-columns: 1.1fr 1fr 1.05fr;
   align-items: end;
+  gap: 6px;
   z-index: 2;
 }
 
 .hill {
   position: relative;
-  background: transparent;
-  border: 0;
+  border: 4px solid #5b4238;
+  border-bottom: 0;
+  border-radius: 50% 50% 12px 12px / 42% 42% 12px 12px;
   padding: 0;
   overflow: visible;
-}
-
-.hillArt {
-  position: absolute;
-  left: -8%;
-  right: -8%;
-  bottom: 0;
-  width: 116%;
-  height: 100%;
-  overflow: visible;
-  z-index: 2;
+  box-shadow: inset 0 10px 0 rgba(255, 255, 255, 0.22);
 }
 
 .tall { height: 100%; }
-.mid { height: 84%; }
-.short { height: 72%; }
+.mid { height: 82%; }
+.short { height: 68%; }
 
 .friend {
   position: absolute;
@@ -99,15 +91,15 @@
 }
 
 .friendPeek {
-  top: -46%;
-  height: 78%;
+  top: -34%;
+  height: 52%;
   z-index: 3;
   animation: peekUp 0.45s ease-out;
 }
 
 .friendFound {
-  top: -62%;
-  height: 84%;
+  top: -38%;
+  height: 58%;
   z-index: 3;
   animation: pop 0.45s ease-out;
 }
@@ -142,8 +134,24 @@
   width: 100%;
   border-radius: 28px;
   border: 4px solid #5b4238;
-  background: linear-gradient(#d8eef8 62%, #b7d48a 62%);
+  background: #cfe8f4;
   overflow: hidden;
+}
+
+.sceneSky {
+  position: absolute;
+  inset: 0 0 38% 0;
+  background: linear-gradient(#c5e8f6, #e7f6fb);
+}
+
+.sceneGrass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: #9ccc6e;
+  border-top: 3px solid #5b4238;
 }
 
 .prop {
@@ -158,28 +166,39 @@
   height: 52px;
   border-radius: 50%;
   background: #ffd166;
+  z-index: 1;
 }
 
 .tree {
-  left: 7%;
-  top: 30%;
-  width: 54px;
-  height: 78px;
-  border-radius: 28px 28px 8px 8px;
-  background: #79c270;
+  position: absolute;
+  left: 6%;
+  bottom: 28%;
+  width: 72px;
+  height: 110px;
+  padding: 0;
+  background: transparent;
+  z-index: 2;
 }
 
-.tree::after {
-  content: "";
+.treeTop {
   position: absolute;
-  left: 50%;
-  bottom: -18px;
-  width: 12px;
-  height: 20px;
-  margin-left: -6px;
+  left: 4px;
+  top: 0;
+  width: 64px;
+  height: 72px;
+  border-radius: 50% 50% 42% 42%;
+  background: #79c270;
+  border: 3px solid #5b4238;
+}
+
+.treeTrunk {
+  position: absolute;
+  left: 28px;
+  bottom: 0;
+  width: 16px;
+  height: 42px;
   background: #a56b3c;
   border: 3px solid #5b4238;
-  border-top: 0;
   border-radius: 0 0 4px 4px;
 }
 
@@ -198,15 +217,30 @@
   display: block;
 }
 
-.d0 { left: 4%; bottom: 4%; width: 28%; }
-.d1 { left: 38%; top: 18%; width: 28%; height: 22%; }
-.d2 { left: 30%; bottom: 3%; width: 26%; }
+.d0 { left: 4%; bottom: 4%; width: 26%; height: 28%; }
+.d1 { left: 36%; bottom: 6%; width: 26%; height: 26%; }
+.d2 { right: 4%; bottom: 3%; width: 28%; height: 28%; }
 
-.target {
+.inSky {
+  right: 8%;
+  top: 14%;
+  width: 36%;
+  height: 26%;
+}
+
+.targetSky {
   width: 42%;
-  right: 3%;
-  bottom: 5%;
+  right: 8%;
+  top: 14%;
   height: 28%;
+  z-index: 2;
+}
+
+.targetGround {
+  width: 36%;
+  right: 6%;
+  bottom: 4%;
+  height: 30%;
   z-index: 2;
 }
 

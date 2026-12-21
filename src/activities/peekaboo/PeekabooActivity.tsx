@@ -26,9 +26,6 @@ const PEEK_FRIENDS = builtinCharacters.filter((c) =>
     "builtin:bunny",
     "builtin:dump",
     "builtin:bus",
-    "builtin:dog",
-    "builtin:chick",
-    "builtin:frog",
   ].includes(c.id),
 );
 
@@ -61,7 +58,7 @@ export function PeekabooActivity({ onExit }: Props) {
     const friend = friendByDoor[id];
     playPeek();
     speak("Peek a boo");
-    window.setTimeout(() => speak(friend.name), 700);
+    speak(friend.name, false);
     setOpenId(id);
     window.setTimeout(() => {
       setFriendByDoor((prev) => ({ ...prev, [id]: randomFriend(friend.id) }));

@@ -136,7 +136,7 @@
 
 .dumpedPile {
   position: absolute;
-  right: 8%;
+  left: 6%;
   bottom: 14%;
   width: 28%;
   max-width: 140px;
@@ -151,7 +151,7 @@
 
 .fallingDirt {
   position: absolute;
-  right: 22%;
+  left: 16%;
   bottom: 28%;
   width: 14%;
   max-width: 70px;
@@ -203,9 +203,9 @@
 
 .bladeDirt {
   position: absolute;
-  left: -12%;
-  bottom: 6%;
-  width: 62%;
+  left: -2%;
+  bottom: 10%;
+  width: 34%;
   pointer-events: none;
 }
 
@@ -225,7 +225,7 @@
 .act_dump_work :global(.dumpBed),
 .act_dump_done :global(.dumpBed) {
   transform-box: fill-box;
-  transform-origin: 20% 80%;
+  transform-origin: 12% 90%;
 }
 
 .act_dump_work :global(.dumpBed) {
@@ -256,7 +256,7 @@
 
 @keyframes tipBed {
   0%, 18% { transform: rotate(0deg); }
-  40%, 70% { transform: rotate(-32deg); }
+  40%, 70% { transform: rotate(-36deg); }
   100% { transform: rotate(0deg); }
 }
 

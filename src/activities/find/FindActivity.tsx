@@ -59,6 +59,7 @@ function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
     setHint(false);
     playPeek();
     speak("You found it");
+    speak(getBuiltinCharacter(round.target).name, false);
     window.setTimeout(onFound, 2400);
   };
 
@@ -88,18 +89,10 @@ function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
                   className={`${styles.hill} ${styles[hill.tall]} ${wiggle === i ? styles.wiggle : ""} ${
                     hint && hiddenHere && !found ? styles.hintHill : ""
                   }`}
+                  style={{ background: hill.color }}
                   onClick={() => (hiddenHere ? win() : miss(i))}
                   aria-label={hiddenHere && found ? "Found" : "Look here"}
                 >
-                  <svg className={styles.hillArt} viewBox="0 0 120 180" preserveAspectRatio="none" aria-hidden>
-                    <path
-                      d="M 6 176 C 8 78 28 22 60 16 C 92 22 112 78 114 176 Z"
-                      fill={hill.color}
-                      stroke="#5b4238"
-                      strokeWidth="5"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
                   {showFriend && (
                     <span className={`${styles.friend} ${found ? styles.friendFound : styles.friendPeek}`}>
                       {getBuiltinCharacter(round.target).render(found ? "party" : "happy")}
@@ -114,18 +107,23 @@ function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
 
       {round.kind === "scene" && (
         <div className={styles.scene}>
+          <span className={styles.sceneSky} aria-hidden />
+          <span className={styles.sceneGrass} aria-hidden />
           <span className={`${styles.prop} ${styles.sunProp}`} aria-hidden />
           <button
             type="button"
-            className={`${styles.prop} ${styles.tree} ${wiggle === 9 ? styles.wiggle : ""}`}
+            className={`${styles.tree} ${wiggle === 9 ? styles.wiggle : ""}`}
             onClick={() => miss(9)}
             aria-label="Tree"
-          />
+          >
+            <span className={styles.treeTop} />
+            <span className={styles.treeTrunk} />
+          </button>
           {round.decoys.map((id, i) => (
             <button
               key={id}
               type="button"
-              className={`${styles.decoy} ${styles[`d${i}` as "d0" | "d1" | "d2"]} ${wiggle === i ? styles.wiggle : ""}`}
+              className={`${styles.decoy} ${id === "builtin:plane" ? styles.inSky : styles[`d${i}` as "d0" | "d1" | "d2"]} ${wiggle === i ? styles.wiggle : ""}`}
               onClick={() => miss(i)}
               aria-label={getBuiltinCharacter(id).name}
             >
@@ -134,7 +132,7 @@ function FindRound({ round, onFound }: { round: Round; onFound: () => void }) {
           ))}
           <button
             type="button"
-            className={`${styles.target} ${found ? styles.found : ""} ${hint && !found ? styles.hintTarget : ""}`}
+            className={`${styles.target} ${round.target === "builtin:plane" ? styles.targetSky : styles.targetGround} ${found ? styles.found : ""} ${hint && !found ? styles.hintTarget : ""}`}
             onClick={win}
             aria-label={getBuiltinCharacter(round.target).name}
           >

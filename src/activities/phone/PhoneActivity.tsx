@@ -6,6 +6,7 @@ import { songForCharacter } from "@/lib/songs";
 import {
   playBell,
   playHello,
+  speak,
   playRingBurst,
   setMuted as setSoundMuted,
   startSong,
@@ -73,7 +74,9 @@ export function PhoneActivity({ onExit }: Props) {
 
   useEffect(() => {
     if (phase !== "talking" || !friendId) return;
-    const id = window.setTimeout(() => startSong(songForCharacter(friendId)), 600);
+    speak("Hi.");
+    speak(getBuiltinCharacter(friendId).name, false);
+    const id = window.setTimeout(() => startSong(songForCharacter(friendId)), 2400);
     return () => {
       window.clearTimeout(id);
       stopSong();

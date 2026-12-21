@@ -68,9 +68,9 @@ export function MatchActivity({ onExit }: Props) {
         setMatched((m) => [...m, idA]);
         setFlipped([]);
         setLock(false);
-        speak("They match");
+        speak("They match", false);
         if (matched.length + 1 === 3) {
-          window.setTimeout(() => speak("All done"), 900);
+          speak("All done", false);
           window.setTimeout(() => {
             setMatched([]);
             setFlipped([]);

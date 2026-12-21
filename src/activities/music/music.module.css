@@ -52,6 +52,17 @@
   touch-action: manipulation;
 }
 
+.note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #5b4238;
+}
+
 .bar:active,
 .lit {
   transform: translateY(8px);

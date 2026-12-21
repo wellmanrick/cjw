@@ -56,7 +56,9 @@ export function MusicActivity({ onExit }: Props) {
             }}
             onPointerDown={() => play(i, bar.freq)}
             aria-label={bar.name}
-          />
+          >
+            <span className={styles.note}>{bar.name}</span>
+          </button>
         ))}
       </div>
     </div>

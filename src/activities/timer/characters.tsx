@@ -618,7 +618,7 @@ function TrashTruck({ mood }: { mood: Mood }) {
       <rect x="6" y="40" width="34" height="34" rx="7" fill="#5aa35e" stroke={INK} strokeWidth="2.6" />
       <rect x="10" y="44" width="24" height="16" rx="4" fill="#cdeefd" stroke={INK} strokeWidth="2" />
       <path d="M 13 57 q 8 -10 18 -12" stroke="#fff" strokeWidth="2.2" fill="none" opacity="0.7" />
-      <g transform="translate(22 52) scale(0.42) translate(-50 -50)">
+      <g transform="translate(22 52) scale(0.52) translate(-50 -50)">
         <Cheeks cx={50} cy={54} color="#f4845f" />
         <Face mood={mood} cx={50} cy={50} />
       </g>
@@ -650,7 +650,7 @@ function Dozer({ mood }: { mood: Mood }) {
       <rect x="18" y="42" width="62" height="30" rx="6" fill="#ffb703" stroke={INK} strokeWidth="2.6" />
       <rect x="18" y="42" width="62" height="9" rx="5" fill="#ffd166" />
       <rect x="28" y="46" width="28" height="16" rx="4" fill="#cdeefd" stroke={INK} strokeWidth="2" />
-      <g transform="translate(42 54) scale(0.4) translate(-50 -50)">
+      <g transform="translate(42 54) scale(0.48) translate(-50 -50)">
         <Cheeks cx={50} cy={54} color="#f4845f" />
         <Face mood={mood} cx={50} cy={50} />
       </g>
@@ -669,55 +669,60 @@ function Dozer({ mood }: { mood: Mood }) {
   );
 }
 
-/** Dump truck with a tipping orange bed. */
+/** Dump truck with a tipping orange bed that stays joined to the cab. */
 function DumpTruck({ mood }: { mood: Mood }) {
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%">
       <ellipse cx="50" cy="92" rx="38" ry="4" fill="rgba(61,44,41,0.12)" />
       <g className="dumpBed">
-        <path d="M 40 32 L 90 28 L 92 58 L 40 62 Z" fill="#fb9b51" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
-        <path d="M 48 36 L 84 33 L 85 40 L 48 43 Z" fill="#ffc089" />
+        <path d="M 40 32 L 90 28 L 92 64 L 40 66 Z" fill="#fb9b51" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+        <path d="M 48 37 L 84 34 L 85 42 L 48 45 Z" fill="#ffc089" />
       </g>
-      <rect x="6" y="40" width="36" height="32" rx="7" fill="#e85d4a" stroke={INK} strokeWidth="2.6" />
-      <rect x="10" y="44" width="24" height="16" rx="4" fill="#cdeefd" stroke={INK} strokeWidth="2" />
-      <path d="M 13 57 q 8 -10 18 -12" stroke="#fff" strokeWidth="2.2" fill="none" opacity="0.7" />
-      <g transform="translate(22 52) scale(0.42) translate(-50 -50)">
+      <rect x="6" y="38" width="34" height="32" rx="7" fill="#e85d4a" stroke={INK} strokeWidth="2.6" />
+      <rect x="10" y="42" width="24" height="16" rx="4" fill="#cdeefd" stroke={INK} strokeWidth="2" />
+      <path d="M 13 55 q 8 -10 18 -12" stroke="#fff" strokeWidth="2.2" fill="none" opacity="0.7" />
+      <g transform="translate(22 50) scale(0.5) translate(-50 -50)">
         <Cheeks cx={50} cy={54} color="#f4845f" />
         <Face mood={mood} cx={50} cy={50} />
       </g>
       <g className={styles.wheelSpin}>
-        <circle cx="22" cy="80" r="10" fill="#57534e" stroke={INK} strokeWidth="2.6" />
-        <circle cx="22" cy="80" r="4.4" fill="#d6d3d1" stroke={INK} strokeWidth="1.8" />
-        <path d="M 22 70.5 L 22 75 M 22 85 L 22 89.5 M 12.5 80 L 17 80 M 27 80 L 31.5 80" stroke="#d6d3d1" strokeWidth="2.2" />
+        <circle cx="24" cy="80" r="10" fill="#57534e" stroke={INK} strokeWidth="2.6" />
+        <circle cx="24" cy="80" r="4.4" fill="#d6d3d1" stroke={INK} strokeWidth="1.8" />
+        <path d="M 24 70.5 L 24 75 M 24 85 L 24 89.5 M 14.5 80 L 19 80 M 29 80 L 33.5 80" stroke="#d6d3d1" strokeWidth="2.2" />
       </g>
       <g className={styles.wheelSpin}>
-        <circle cx="70" cy="80" r="10" fill="#57534e" stroke={INK} strokeWidth="2.6" />
-        <circle cx="70" cy="80" r="4.4" fill="#d6d3d1" stroke={INK} strokeWidth="1.8" />
-        <path d="M 70 70.5 L 70 75 M 70 85 L 70 89.5 M 60.5 80 L 65 80 M 75 80 L 79.5 80" stroke="#d6d3d1" strokeWidth="2.2" />
+        <circle cx="68" cy="80" r="10" fill="#57534e" stroke={INK} strokeWidth="2.6" />
+        <circle cx="68" cy="80" r="4.4" fill="#d6d3d1" stroke={INK} strokeWidth="1.8" />
+        <path d="M 68 70.5 L 68 75 M 68 85 L 68 89.5 M 58.5 80 L 63 80 M 73 80 L 77.5 80" stroke="#d6d3d1" strokeWidth="2.2" />
       </g>
     </svg>
   );
 }
 
-/** Chubby propeller plane with a spinning nose. */
+/** Side-view propeller plane with wings, a tail, and a face in the cockpit. */
 function Airplane({ mood }: { mood: Mood }) {
   return (
     <svg viewBox="0 0 100 100" width="100%" height="100%">
-      <ellipse cx="50" cy="78" rx="28" ry="10" fill="#5fa8d3" stroke={INK} strokeWidth="2.4" />
-      <ellipse cx="50" cy="78" rx="18" ry="6" fill="#7cc6e8" />
-      <path d="M 18 52 Q 8 52 6 46 Q 18 44 28 48 Z" fill="#e85d4a" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-      <ellipse cx="52" cy="52" rx="36" ry="16" fill="#fdf6f0" stroke={INK} strokeWidth="2.6" />
-      <ellipse cx="58" cy="54" rx="18" ry="8" fill="#fff" />
-      <path d="M 72 42 L 78 22 L 86 24 L 80 46 Z" fill="#e85d4a" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-      <g className={styles.propellerSpin}>
-        <ellipse cx="16" cy="52" rx="3.2" ry="16" fill="#c9d6de" stroke={INK} strokeWidth="2" />
-        <circle cx="16" cy="52" r="3.4" fill="#ffd166" stroke={INK} strokeWidth="1.6" />
-      </g>
-      <Cheeks cx={48} cy={50} color="#f4845f" />
-      <g transform="translate(-2, 0) scale(0.78)">
+      <ellipse cx="52" cy="90" rx="28" ry="3.5" fill="rgba(61,44,41,0.12)" />
+      <ellipse cx="48" cy="68" rx="26" ry="7" fill="#7cc6e8" stroke={INK} strokeWidth="2.3" />
+      <path d="M 78 40 L 94 26 L 96 34 L 84 48 Z" fill="#e85d4a" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M 76 58 L 94 66 L 90 72 L 74 64 Z" fill="#e85d4a" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <ellipse cx="50" cy="50" rx="36" ry="15" fill="#fff8ef" stroke={INK} strokeWidth="2.6" />
+      <path d="M 20 48 Q 32 38 50 38" stroke="#fff" strokeWidth="2.6" fill="none" opacity="0.85" />
+      <rect x="36" y="40" width="20" height="16" rx="5" fill="#cdeefd" stroke={INK} strokeWidth="2" />
+      <g transform="translate(46 48) scale(0.34) translate(-50 -50)">
         <Face mood={mood} cx={50} cy={50} />
       </g>
-      <circle cx="78" cy="50" r="3" fill="#4cc26b" stroke={INK} strokeWidth="1.5" />
+      <circle cx="64" cy="48" r="3" fill="#cdeefd" stroke={INK} strokeWidth="1.5" />
+      <circle cx="73" cy="48" r="3" fill="#cdeefd" stroke={INK} strokeWidth="1.5" />
+      <g className={styles.propellerSpin}>
+        <ellipse cx="13" cy="50" rx="2.8" ry="16" fill="#d6d3d1" stroke={INK} strokeWidth="2" />
+        <circle cx="13" cy="50" r="3.4" fill="#ffd166" stroke={INK} strokeWidth="1.6" />
+      </g>
+      <path d="M 42 64 L 42 74" stroke={INK} strokeWidth="2.2" />
+      <path d="M 62 64 L 62 74" stroke={INK} strokeWidth="2.2" />
+      <circle cx="42" cy="76" r="4.5" fill="#57534e" stroke={INK} strokeWidth="2" />
+      <circle cx="62" cy="76" r="4.5" fill="#57534e" stroke={INK} strokeWidth="2" />
     </svg>
   );
 }

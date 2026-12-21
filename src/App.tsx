@@ -3,7 +3,7 @@ import { activities } from "./activities/registry";
 import { HomeScreen } from "./components/HomeScreen";
 import { ParentScreen } from "./components/ParentScreen";
 import { saveSettings } from "./lib/settings";
-import { stopSong } from "./lib/sound";
+import { stopSong, stopSpeaking } from "./lib/sound";
 import { usePortraitLock } from "./lib/usePortraitLock";
 import { useWakeLock } from "./lib/useWakeLock";
 
@@ -73,7 +73,10 @@ export default function App() {
     window.history.pushState({ toddlerLock: locked }, "", locked);
   }, [activeId, timerSetup]);
 
-  useEffect(() => () => stopSong(), [activeId, timerSetup]);
+  useEffect(() => () => {
+    stopSong();
+    stopSpeaking();
+  }, [activeId, timerSetup]);
 
   const openActivity = (id: string) => {
     saveSettings({ lastActivityId: id });

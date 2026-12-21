@@ -341,7 +341,6 @@ export function playHello() {
   const now = ctx.currentTime;
   playSongEvent(ctx, { at: 0, freq: 523.25, beats: 0.6, gain: 0.16, voice: 'melody' }, 0.4, now);
   playSongEvent(ctx, { at: 0, freq: 659.25, beats: 1.0, gain: 0.14, voice: 'melody' }, 0.4, now + 0.28);
-  window.setTimeout(() => speak("Hi."), 350);
 }
 
 /* Lookahead scheduler on the audio clock, so the rhythm never drifts. */
@@ -566,6 +565,9 @@ const VOICE_CLIPS: Record<string, string> = {
 
 const clipBuffers = new Map<string, AudioBuffer>();
 let clipSource: AudioBufferSourceNode | null = null;
+let speakGeneration = 0;
+let speakQueue: string[] = [];
+let speakPumping = false;
 
 async function loadClip(url: string): Promise<AudioBuffer | null> {
   if (!ctx) return null;
@@ -578,48 +580,79 @@ async function loadClip(url: string): Promise<AudioBuffer | null> {
   }
 }
 
-function startClip(buffer: AudioBuffer) {
-  if (!ctx || muted) return;
+function stopClip() {
   try {
     clipSource?.stop();
   } catch {
     /* already stopped */
   }
-  const src = ctx.createBufferSource();
-  const gain = ctx.createGain();
-  src.buffer = buffer;
-  gain.gain.value = 0.95;
-  src.connect(gain).connect(ctx.destination);
-  src.start();
-  clipSource = src;
+  clipSource = null;
 }
 
-/** Warm recorded voice when we have a clip; otherwise a gentle spoken fallback. */
-export function speak(text: string) {
-  if (muted) return;
-  unlockAudio();
-  const url = VOICE_CLIPS[text];
-  if (url && ctx) {
-    const resolved = asset(url);
-    const cached = clipBuffers.get(resolved);
-    if (cached) {
-      startClip(cached);
+/** Stop the current line and anything waiting behind it. */
+export function stopSpeaking() {
+  speakGeneration += 1;
+  speakQueue = [];
+  speakPumping = false;
+  stopClip();
+  if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function playClip(buffer: AudioBuffer, generation: number): Promise<void> {
+  return new Promise((resolve) => {
+    if (!ctx || muted || generation !== speakGeneration) {
+      resolve();
       return;
     }
-    void loadClip(resolved).then((buf) => {
-      if (!buf) return;
-      clipBuffers.set(resolved, buf);
-      startClip(buf);
-    });
-    return;
+    stopClip();
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    src.buffer = buffer;
+    gain.gain.value = 1;
+    src.connect(gain).connect(ctx.destination);
+    src.onended = () => resolve();
+    src.start();
+    clipSource = src;
+  });
+}
+
+async function pumpSpeech(generation: number) {
+  if (speakPumping) return;
+  speakPumping = true;
+  while (speakQueue.length > 0 && generation === speakGeneration) {
+    const text = speakQueue.shift();
+    if (!text) break;
+    const url = VOICE_CLIPS[text];
+    if (!url || !ctx) continue;
+    const resolved = asset(url);
+    let buffer = clipBuffers.get(resolved) ?? null;
+    if (!buffer) {
+      buffer = await loadClip(resolved);
+      if (buffer) clipBuffers.set(resolved, buffer);
+    }
+    if (!buffer || generation !== speakGeneration) continue;
+    await playClip(buffer, generation);
   }
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = 0.82;
-  utterance.pitch = 1.12;
-  utterance.volume = 1;
-  window.speechSynthesis.speak(utterance);
+  if (generation === speakGeneration) speakPumping = false;
+}
+
+export function hasVoice(text: string) {
+  return Boolean(VOICE_CLIPS[text]);
+}
+
+/**
+ * Play a recorded line. A new tap stops the previous line.
+ * Pass interrupt false to wait and speak after the line already playing.
+ * Lines without a recording stay silent, so a computer voice never cuts in.
+ */
+export function speak(text: string, interrupt = true) {
+  if (muted || !hasVoice(text)) return;
+  unlockAudio();
+  if (interrupt) stopSpeaking();
+  speakQueue.push(text);
+  void pumpSpeech(speakGeneration);
 }
 
 export function preloadVoices() {
